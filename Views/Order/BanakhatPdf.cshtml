@@ -1,0 +1,402 @@
+@model Real_Estate.Models.BanakhatPdfViewModel
+@{
+    Layout = null;
+    var company = Model.Company;
+    var lead = Model.Lead;
+    var project = Model.Project;
+    var booking = Model.Booking;
+    var banakhat = Model.Banakhat;
+    var template = Model.Template;
+    var house = Model.House;
+    var agreementDate = banakhat.RegistrationDate ?? DateTime.Now;
+    var logoPath = !string.IsNullOrEmpty(company?.Logo) ? company.Logo : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Banakhat - @(booking.HouseNumber ?? "Agreement")</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #eef1f5; color: #1a1a2e; line-height: 1.55;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .page-wrapper {
+            width: 210mm; min-height: 297mm; margin: 10px auto;
+            background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            position: relative; overflow: hidden;
+        }
+        .page-wrapper::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 50%, #1e3a8a 100%);
+        }
+        .page-inner { padding: 16mm 14mm 14mm 14mm; position: relative; z-index: 1; }
+        .doc-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 14px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0;
+        }
+        .company-block { display: flex; align-items: center; gap: 12px; }
+        .company-logo {
+            width: 56px; height: 56px; object-fit: contain;
+            border-radius: 6px; border: 1px solid #e2e8f0; background: #fff;
+        }
+        .company-info h2 { font-size: 1.05rem; font-weight: 800; color: #1e3a8a; margin-bottom: 2px; }
+        .company-info p { font-size: 0.72rem; color: #64748b; line-height: 1.35; }
+        .doc-badge { text-align: right; }
+        .doc-badge .badge {
+            display: inline-block; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #fff; font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; padding: 4px 12px; border-radius: 4px;
+        }
+        .doc-badge .date { font-size: 0.72rem; color: #64748b; margin-top: 5px; }
+        .doc-title { text-align: center; margin-bottom: 14px; }
+        .doc-title h1 { font-size: 1.3rem; font-weight: 800; color: #1e3a8a; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .doc-title .sub { font-size: 0.85rem; color: #475569; font-weight: 500; }
+        .title-bar { width: 70px; height: 3px; background: linear-gradient(90deg, #1e3a8a, #3b82f6); margin: 6px auto 0; border-radius: 2px; }
+        .intro-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-left: 4px solid #3b82f6; padding: 10px 14px;
+            border-radius: 0 6px 6px 0; font-size: 0.88rem; color: #334155; margin-bottom: 14px;
+        }
+        .parties-row { display: flex; gap: 12px; margin-bottom: 14px; }
+        .party-card { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden; }
+        .party-card .head {
+            font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            padding: 5px 10px; color: #fff;
+        }
+        .party-card.seller .head { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+        .party-card.buyer  .head { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); }
+        .party-card .body { padding: 8px 10px; font-size: 0.82rem; }
+        .party-card .body p { margin-bottom: 3px; color: #334155; }
+        .party-card .body strong { color: #1e293b; font-weight: 600; }
+        .section { margin-top: 14px; margin-bottom: 18px; }
+        .sec-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+        .sec-num {
+            width: 22px; height: 22px; background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #fff; font-size: 0.72rem; font-weight: 700; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .sec-title { font-size: 0.88rem; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px; }
+        .sec-line { flex: 1; height: 1px; background: linear-gradient(90deg, #cbd5e1, transparent); margin-left: 4px; }
+        .sec-body { font-size: 0.82rem; color: #334155; padding-left: 28px; }
+        .sec-body p { margin-bottom: 5px; }
+        .info-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
+        .info-table td { padding: 4px 7px; font-size: 0.82rem; border-bottom: 1px dashed #e2e8f0; }
+        .info-table td:first-child { width: 36%; color: #64748b; font-weight: 500; }
+        .info-table td:last-child { color: #1e293b; font-weight: 600; }
+        .info-table tr:last-child td { border-bottom: none; }
+        .hl-box {
+            display: inline-block; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #bfdbfe; border-radius: 5px; padding: 6px 14px; margin-top: 5px;
+        }
+        .hl-box .lbl { font-size: 0.68rem; color: #3b82f6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1px; }
+        .hl-box .val { font-size: 1.05rem; font-weight: 800; color: #1e3a8a; }
+        .data-table {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            margin-top: 6px; font-size: 0.8rem; border-radius: 5px; overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .data-table th {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff;
+            font-weight: 600; padding: 6px 9px; text-align: left; font-size: 0.74rem;
+            text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .data-table th:first-child { text-align: center; width: 40px; }
+        .data-table th:last-child { text-align: right; }
+        .data-table td { padding: 6px 9px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+        .data-table td:first-child { text-align: center; font-weight: 700; color: #64748b; }
+        .data-table td:last-child { text-align: right; font-weight: 700; color: #1e293b; }
+        .data-table tbody tr:nth-child(even) { background: #f8fafc; }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .terms-list { margin: 0; padding-left: 16px; }
+        .terms-list li { margin-bottom: 4px; color: #334155; font-size: 0.82rem; }
+        .doc-footer { margin-top: 42px; border-top: 2px solid #e2e8f0; padding-top: 14px; }
+        .sign-row { display: flex; justify-content: space-between; gap: 16px; }
+        .sign-block { flex: 1; text-align: center; }
+        .sign-line { border-top: 1.5px solid #1e293b; padding-top: 5px; margin-top: 70px; font-weight: 700; font-size: 0.82rem; color: #1e293b; }
+        .sign-name { font-size: 0.72rem; color: #64748b; margin-top: 2px; }
+        .footer-note { text-align: center; font-size: 0.68rem; color: #94a3b8; margin-top: 10px; font-style: italic; }
+        .print-btn {
+            display: block; width: max-content; margin: 14px auto;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #fff; border: none; padding: 10px 22px; border-radius: 6px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(30,58,138,0.25);
+        }
+        .print-btn:hover { transform: translateY(-1px); }
+        @@page { size: A4; margin: 8mm 0; }
+        @@media print {
+            body { background: #fff; margin: 0; padding: 0; }
+            .page-wrapper { margin: 0; box-shadow: none; width: 210mm; min-height: 297mm; }
+            .page-inner { padding: 8mm 14mm 6mm 14mm; }
+            .print-btn { display: none; }
+            .party-card, .data-table, .section, .sign-row, .info-table { page-break-inside: avoid; }
+            .data-table tbody tr { page-break-inside: avoid; }
+            .print-spacing { 
+                page-break-before: always !important; 
+                padding-top: 40px !important; 
+                margin-top: 0 !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+    <div class="page-wrapper">
+        <div class="page-inner">
+
+            <div class="doc-header">
+                <div class="company-block">
+                    @if (!string.IsNullOrEmpty(logoPath))
+                    {
+                        <img src="@logoPath" class="company-logo" alt="Logo" onerror="this.style.display='none'" />
+                    }
+                    <div class="company-info">
+                        <h2>@(company?.CompanyName ?? "Company Name")</h2>
+                        <p>
+                            @(company?.Address ?? "Company Address")<br />
+                            @if (!string.IsNullOrEmpty(company?.Mobile)) { <span>Ph: @company.Mobile</span> }
+                            @if (!string.IsNullOrEmpty(company?.Email)) { <span> | @company.Email</span> }
+                        </p>
+                    </div>
+                </div>
+                <div class="doc-badge">
+                    <span class="badge">Legal Document</span>
+                    <div class="date">Date: @agreementDate.ToString("dd MMM yyyy")</div>
+                </div>
+            </div>
+
+            <div class="doc-title">
+                <h1>Agreement to Sell</h1>
+                <div class="sub">(Banakhat)</div>
+                <div class="title-bar"></div>
+            </div>
+
+            <div class="intro-box">
+                This Agreement is made on this <strong>@agreementDate.ToString("dd")</strong> day of <strong>@agreementDate.ToString("MMMM")</strong>, <strong>@agreementDate.ToString("yyyy")</strong> between the parties named below.
+            </div>
+
+            <div class="parties-row">
+                <div class="party-card seller">
+                    <div class="head">Party 1 &mdash; Seller</div>
+                    <div class="body">
+                        <p><strong>Name:</strong> @(company?.CompanyName ?? "Seller Name")</p>
+                        <p><strong>Address:</strong> @(company?.Address ?? "Seller Address")</p>
+                        @if (!string.IsNullOrEmpty(company?.GSTNumber)) { <p><strong>GSTIN:</strong> @company.GSTNumber</p> }
+                        @if (!string.IsNullOrEmpty(company?.Mobile)) { <p><strong>Contact:</strong> @company.Mobile</p> }
+                    </div>
+                </div>
+                <div class="party-card buyer">
+                    <div class="head">Party 2 &mdash; Buyer</div>
+                    <div class="body">
+                        <p><strong>Name:</strong> @(lead?.Name ?? "Buyer Name")</p>
+                        <p><strong>Mobile:</strong> @(lead?.Mobile ?? "N/A")</p>
+                        @if (!string.IsNullOrEmpty(lead?.Email)) { <p><strong>Email:</strong> @lead.Email</p> }
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sec-head">
+                    <span class="sec-num">1</span>
+                    <span class="sec-title">Property Details</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    <p>The Seller agrees to sell and the Buyer agrees to purchase the property described below:</p>
+                    <table class="info-table">
+                        <tr><td>Project Name</td><td>@(project?.ProjectName ?? "N/A")</td></tr>
+                        <tr><td>Unit / House No.</td><td>@(booking.HouseNumber ?? "N/A")</td></tr>
+                        <tr><td>Location</td><td>@(project?.Location ?? "N/A")</td></tr>
+                        @if (!string.IsNullOrEmpty(house?.HouseTypeName)) { <tr><td>Property Type</td><td>@house.HouseTypeName</td></tr> }
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sec-head">
+                    <span class="sec-num">2</span>
+                    <span class="sec-title">Total Sale Consideration</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    <p>The total agreed sale price of the property is:</p>
+                    <div class="hl-box">
+                        <div class="lbl">Total Amount</div>
+                        <div class="val">&#x20b9; @booking.FinalPrice.ToString("N2")</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sec-head">
+                    <span class="sec-num">3</span>
+                    <span class="sec-title">Token / Advance Amount</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    <p>The Buyer has paid a token / advance amount as below, which shall be adjusted against the total sale consideration:</p>
+                    <div class="hl-box" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #f59e0b;">
+                        <div class="lbl" style="color: #b45309;">Token Amount</div>
+                        <div class="val" style="color: #92400e;">&#x20b9; @booking.TokenAmount.ToString("N2")</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sec-head">
+                    <span class="sec-num">4</span>
+                    <span class="sec-title">Registration (Dastavej)</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    <p>The final sale deed shall be executed upon complete payment. All stamp duty and registration charges shall be borne by the Buyer.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sec-head">
+                    <span class="sec-num">5</span>
+                    <span class="sec-title">Possession</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    @if (!string.IsNullOrEmpty(banakhat.PossessionDetails))
+                    {
+                        <p><strong>Target Date:</strong> @(banakhat.PossessionDate?.ToString("dd MMM yyyy") ?? "—")</p>
+                        <p>@banakhat.PossessionDetails</p>
+                    }
+                    else
+                    {
+                        <p>Possession of the property shall be given after full payment and registration.</p>
+                    }
+                </div>
+            </div>
+
+            <div class="section print-spacing">
+                <div class="sec-head">
+                    <span class="sec-num">6</span>
+                    <span class="sec-title">Agreement Terms</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    @if (template != null && !string.IsNullOrEmpty(template.AgreementTerms))
+                    {
+                        <div class="terms-list">@Html.Raw(template.AgreementTerms.Replace("\n", "<br/>"))</div>
+                    }
+                    else
+                    {
+                        <ul class="terms-list">
+                            <li>The Seller agrees not to sell the property to any other party.</li>
+                            <li>The Buyer agrees to complete payment within the agreed timeline.</li>
+                            <li>Delay by Buyer may result in cancellation and token forfeiture.</li>
+                        </ul>
+                    }
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sec-head">
+                    <span class="sec-num">7</span>
+                    <span class="sec-title">Payment Schedule</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    <p>The remaining amount shall be paid as follows:</p>
+                    @if (banakhat.Payments.Count > 0)
+                    {
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Sr</th>
+                                    <th>Description</th>
+                                    <th>Due Date / Timeline</th>
+                                    <th>Amount (&#x20b9;)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < banakhat.Payments.Count; i++)
+                                {
+                                    var p = banakhat.Payments[i];
+                                    var dueDateText = p.DueDate.HasValue ? p.DueDate.Value.ToString("dd MMM yyyy") : (p.DueDays > 0 ? $"Within {p.DueDays} Days" : "As Scheduled");
+                                    <tr>
+                                        <td>@(i + 1)</td>
+                                        <td>@(string.IsNullOrEmpty(p.Description) ? $"Installment {i+1}" : p.Description)</td>
+                                        <td>@dueDateText</td>
+                                        <td>@p.Amount.ToString("N2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p style="margin-top: 6px; font-style: italic; color: #6b7280;">Remaining amount before execution of Sale Deed (Dastavej).</p>
+                    }
+                </div>
+            </div>
+
+           @*  <div class="section">
+                <div class="sec-head">
+                    <span class="sec-num">7</span>
+                    <span class="sec-title">Possession</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    @if (!string.IsNullOrEmpty(banakhat.PossessionDetails))
+                    {
+                        <p><strong>Target Date:</strong> @(banakhat.PossessionDate?.ToString("dd MMM yyyy") ?? "—")</p>
+                        <p>@banakhat.PossessionDetails</p>
+                    }
+                    else
+                    {
+                        <p>Possession of the property shall be given after full payment and registration.</p>
+                    }
+                </div>
+            </div> *@
+
+            <div class="section print-spacing">
+                <div class="sec-head">
+                    <span class="sec-num">8</span>
+                    <span class="sec-title">Cancellation Terms</span>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="sec-body">
+                    @if (template != null && !string.IsNullOrEmpty(template.CancellationTerms))
+                    {
+                        <div class="terms-list">@Html.Raw(template.CancellationTerms.Replace("\n", "<br/>"))</div>
+                    }
+                    else
+                    {
+                        <ul class="terms-list">
+                            <li>If Buyer cancels &rarr; token may be forfeited.</li>
+                            <li>If Seller cancels &rarr; token will be refunded.</li>
+                        </ul>
+                    }
+                </div>
+            </div>
+
+            <div class="doc-footer">
+                <div class="sign-row">
+                    <div class="sign-block">
+                        <div class="sign-line">Seller Signature</div>
+                        <div class="sign-name">@(company?.CompanyName ?? "Authorized Signatory")</div>
+                    </div>
+                    <div class="sign-block">
+                        <div class="sign-line">Buyer Signature</div>
+                        <div class="sign-name">@(lead?.Name ?? "Customer")</div>
+                    </div>
+                </div>
+               
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

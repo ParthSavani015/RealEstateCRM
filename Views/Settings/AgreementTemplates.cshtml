@@ -1,0 +1,251 @@
+@model List<Real_Estate.Models.AgreementTemplateModel>
+@{
+    ViewData["Title"] = "Agreement Templates";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Agreement Templates</h1>
+        <div class="breadcrumb">
+            <a href="@Url.Action("Index", "Home")">Dashboard</a>
+            <span class="sep">/</span>
+            <a href="@Url.Action("Index", "Settings")">Settings</a>
+            <span class="sep">/</span>
+            <span>Terms & Templates</span>
+        </div>
+    </div>
+    <div>
+        <button class="btn btn-primary" onclick="openTemplateModal()">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Template
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Id</th>
+                    <th>Template Title</th>
+                    <th>Agreement Terms (Preview)</th>
+                    <th>Status</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align:center;padding:48px;">
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                <h3>No Templates Found</h3>
+                                <p>Click "Add Template" to create your first agreement template.</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var t in Model)
+                    {
+                        <tr>
+                            <td><span class="text-muted fw-600">#@t.Id</span></td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <div style="width:36px; height:36px; border-radius:8px; background:rgba(79, 125, 243, 0.1); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor; fill:none; stroke-width:2;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="fw-700 text-primary">@t.Title</div>
+                                        <div class="text-xs text-muted">Created: @(t.DOC?.ToString("dd MMM yyyy") ?? "—")</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="line-clamp-2 text-muted text-xs" style="max-width: 450px; line-height: 1.6;">
+                                    @t.AgreementTerms
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge @(t.IsActive == 1 ? "badge-success" : "badge-lost")" style="padding: 6px 12px; border-radius: 20px;">
+                                    @(t.IsActive == 1 ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-icon btn-sm" style="background:rgba(16, 185, 129, 0.1); color:var(--success);" title="View" onclick="viewTemplate(@t.Id)">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor; fill:none; stroke-width:2;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    </button>
+                                    <button class="btn-icon btn-sm" style="background:rgba(79, 125, 243, 0.1); color:var(--primary);" title="Edit" onclick="editTemplate(@t.Id)">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor; fill:none; stroke-width:2;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    </button>
+                                    <button class="btn-icon btn-sm" style="background:rgba(239, 68, 68, 0.1); color:var(--danger);" title="Delete" onclick="deleteTemplate(@t.Id, '@t.Title')">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor; fill:none; stroke-width:2;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+
+<!-- Modal -->
+<div class="modal-overlay" id="templateModal">
+    <div class="modal" style="max-width: 800px;">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Template</h2>
+            <button class="modal-close" onclick="closeTemplateModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="templateForm" onsubmit="saveTemplate(event)">
+            <input type="hidden" name="Id" id="tId" value="0" />
+            <div class="modal-body">
+                <div class="form-group mb-3">
+                    <label class="form-label">Template Title <span class="text-danger">*</span></label>
+                    <input type="text" name="Title" id="tTitle" class="form-control" placeholder="e.g. Standard Banakhat Terms" required />
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label class="form-label">Agreement Terms (Banakhat Details)</label>
+                    <textarea name="AgreementTerms" id="tAgreementTerms" class="form-control" rows="8" placeholder="Enter standard terms for sale agreement..."></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label">Cancellation Terms</label>
+                    <textarea name="CancellationTerms" id="tCancellationTerms" class="form-control" rows="4" placeholder="Enter terms related to booking cancellation..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select name="IsActive" id="tIsActive" class="form-control">
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeTemplateModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Template</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal-overlay" id="viewModal">
+    <div class="modal" style="max-width: 800px;">
+        <div class="modal-header">
+            <h2 id="vTitle">Template Details</h2>
+            <button class="modal-close" onclick="closeViewModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+            <div class="mb-4">
+                <label class="form-label text-primary fw-700" style="font-size: 0.85rem; text-transform: uppercase;">Agreement Terms (Standard)</label>
+                <div id="vAgreementTerms" style="white-space: pre-wrap; padding: 16px; background: var(--bg-body); border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.9rem; line-height: 1.7; color: var(--text-secondary);"></div>
+            </div>
+            <div>
+                <label class="form-label text-danger fw-700" style="font-size: 0.85rem; text-transform: uppercase;">Cancellation Terms</label>
+                <div id="vCancellationTerms" style="white-space: pre-wrap; padding: 16px; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.1); border-radius: 8px; font-size: 0.9rem; line-height: 1.7; color: var(--text-secondary);"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" onclick="closeViewModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTemplateModal() {
+        document.getElementById('templateForm').reset();
+        document.getElementById('tId').value = "0";
+        document.getElementById('modalTitle').textContent = "Add Template";
+        document.getElementById('templateModal').classList.add('show');
+    }
+
+    function closeTemplateModal() {
+        document.getElementById('templateModal').classList.remove('show');
+    }
+
+    function viewTemplate(id) {
+        fetch('@Url.Action("GetAgreementTemplate", "Settings")?id=' + id)
+            .then(r => r.json())
+            .then(res => {
+                if (res.status) {
+                    const t = res.data;
+                    document.getElementById('vTitle').textContent = t.title;
+                    document.getElementById('vAgreementTerms').textContent = t.agreementTerms || "No terms defined.";
+                    document.getElementById('vCancellationTerms').textContent = t.cancellationTerms || "No cancellation terms defined.";
+                    document.getElementById('viewModal').classList.add('show');
+                }
+            });
+    }
+
+    function closeViewModal() {
+        document.getElementById('viewModal').classList.remove('show');
+    }
+
+    function editTemplate(id) {
+        fetch('@Url.Action("GetAgreementTemplate", "Settings")?id=' + id)
+            .then(r => r.json())
+            .then(res => {
+                if (res.status) {
+                    const t = res.data;
+                    document.getElementById('tId').value = t.id;
+                    document.getElementById('tTitle').value = t.title;
+                    document.getElementById('tAgreementTerms').value = t.agreementTerms;
+                    document.getElementById('tCancellationTerms').value = t.cancellationTerms;
+                    document.getElementById('tIsActive').value = t.isActive;
+                    
+                    document.getElementById('modalTitle').textContent = "Edit Template";
+                    document.getElementById('templateModal').classList.add('show');
+                }
+            });
+    }
+
+    function saveTemplate(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+
+        fetch('@Url.Action("SaveAgreementTemplate", "Settings")', {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(res => {
+            if (res.status) {
+                location.reload();
+            } else {
+                alert(res.message);
+            }
+        });
+    }
+
+    function deleteTemplate(id, title) {
+        if (confirm(`Are you sure you want to delete template: ${title}?`)) {
+            fetch('@Url.Action("DeleteAgreementTemplate", "Settings")?id=' + id, { method: 'POST' })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status) location.reload();
+                });
+        }
+    }
+</script>

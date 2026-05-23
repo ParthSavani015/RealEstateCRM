@@ -1,0 +1,378 @@
+@model Real_Estate.Models.PaymentReceiptViewModel
+@{
+    Layout = null;
+    var company = Model.Company;
+    var lead = Model.Lead;
+    var project = Model.Project;
+    var booking = Model.Booking;
+    var payment = Model.Payment;
+    var receiptDate = payment.DOC ?? DateTime.Now;
+    var receiptNo = $"REC-{payment.Id:D6}";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Payment Receipt #@receiptNo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            color: #111827;
+            line-height: 1.5;
+        }
+        .receipt-container {
+            width: 100%;
+            min-height: 100vh;
+            background: #fff;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        .receipt-header {
+            background: linear-gradient(135deg, #4F7DF3 0%, #3A5FCC 100%);
+            color: #fff;
+            padding: 32px;
+            position: relative;
+        }
+        .receipt-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: #fff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+        .company-info h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .company-logo {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 72px;
+            height: 75px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .company-logo img {
+            max-width: 120%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .company-info p {
+            font-size: 0.82rem;
+            opacity: 0.9;
+            margin-bottom: 2px;
+        }
+        .receipt-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+        .receipt-body {
+            padding: 40px 32px 32px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #e5e7eb;
+        }
+        .meta-item label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9ca3af;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .meta-item .value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        .amount-block {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .amount-block .label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0369a1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .amount-block .amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0c4a6e;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .detail-item {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+        .detail-item label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9ca3af;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .detail-item .value {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #374151;
+            word-break: break-word;
+        }
+        .detail-item .value.muted {
+            color: #9ca3af;
+            font-style: italic;
+        }
+        .receipt-footer {
+            text-align: center;
+            padding: 20px 32px;
+            border-top: 1px solid #f3f4f6;
+            font-size: 0.78rem;
+            color: #9ca3af;
+        }
+        .stamp {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            border: 2px solid #bbf7d0;
+            padding: 6px 18px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 12px;
+        }
+        .print-btn {
+            display: block;
+            width: max-content;
+            margin: 24px auto 0;
+            background: #4F7DF3;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .print-btn:hover { background: #3A5FCC; }
+        .signatures-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            padding: 0 32px 24px;
+            margin-top: 12px;
+        }
+        .signature-box {
+            flex: 1;
+            max-width: 260px;
+        }
+        .signature-line {
+            border-top: 1px solid #374151;
+            padding-top: 8px;
+            margin-top: 48px;
+        }
+        .signature-box .title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        .signature-box .subtitle {
+            font-size: 0.72rem;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+        @@media print {
+            body { background: #fff; padding: 0; margin: 0; }
+            .receipt-container { box-shadow: none; border-radius: 0; border: none; width: 100%; min-height: 100vh; }
+            .print-btn { display: none; }
+            html, body { width: 100%; height: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <div class="company-info">
+                <h2>@(company?.CompanyName ?? "Real Estate")</h2>
+                @if (!string.IsNullOrEmpty(company?.Address))
+                {
+                    <p>@company.Address</p>
+                }
+                @if (!string.IsNullOrEmpty(company?.Mobile))
+                {
+                    <p>Phone: @company.Mobile</p>
+                }
+                @if (!string.IsNullOrEmpty(company?.GSTNumber))
+                {
+                    <p>GST: @company.GSTNumber</p>
+                }
+            </div>
+            <span class="receipt-badge">Official Receipt</span>
+            @if (!string.IsNullOrEmpty(company?.Logo))
+            {
+                <div class="company-logo">
+                    <img src="@company.Logo" alt="Company Logo" />
+                </div>
+            }
+        </div>
+
+        <div class="receipt-body">
+            <div class="meta-row">
+                <div class="meta-item">
+                    <label>Receipt No</label>
+                    <div class="value">@receiptNo</div>
+                </div>
+                <div class="meta-item">
+                    <label>Date</label>
+                    <div class="value">@receiptDate.ToString("dd MMM yyyy")</div>
+                </div>
+                <div class="meta-item">
+                    <label>Time</label>
+                    <div class="value">@receiptDate.ToString("hh:mm tt")</div>
+                </div>
+            </div>
+
+            <div class="amount-block">
+                <div class="label">Amount Received</div>
+                <div class="amount">&#x20b9;@(payment.Amount > 0 ? payment.Amount.ToString("N2") : booking.TokenAmount.ToString("N2"))</div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <label>Received From</label>
+                    <div class="value">@(lead?.Name ?? "—")</div>
+                </div>
+                <div class="detail-item">
+                    <label>Mobile</label>
+                    <div class="value">@(lead?.Mobile ?? "—")</div>
+                </div>
+                <div class="detail-item">
+                    <label>Project</label>
+                    <div class="value">@(project?.ProjectName ?? "—")</div>
+                </div>
+                <div class="detail-item">
+                    <label>Property / Unit</label>
+                    <div class="value">@(booking.HouseNumber ?? "—")</div>
+                </div>
+                <div class="detail-item">
+                    <label>Payment Mode</label>
+                    <div class="value">@(payment.ModeName ?? "—")</div>
+                </div>
+               @*  <div class="detail-item">
+                    <label>Booking Ref</label>
+                    <div class="value">#@booking.Id</div>
+                </div> *@
+                <div class="detail-item">
+                    <label>Token Amount</label>
+                    <div class="value">&#x20b9;@booking.TokenAmount.ToString("N2")</div>
+                </div>
+                @if (!string.IsNullOrEmpty(payment.BankName))
+                {
+                    <div class="detail-item">
+                        <label>Bank Name</label>
+                        <div class="value">@payment.BankName</div>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(payment.ChequeNumber))
+                {
+                    <div class="detail-item">
+                        <label>Cheque / Ref No</label>
+                        <div class="value">@payment.ChequeNumber</div>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(payment.UpiId))
+                {
+                    <div class="detail-item">
+                        <label>UPI / Transaction ID</label>
+                        <div class="value">@payment.UpiId</div>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(payment.Remark))
+                {
+                    <div class="detail-item full-width">
+                        <label>Remark</label>
+                        <div class="value">@payment.Remark</div>
+                    </div>
+                }
+            </div>
+        @*   <div style="text-align:center;">
+                <span class="stamp">Payment Verified</span>
+            </div> *@
+        </div>
+
+        <div class="signatures-row">
+            <div class="signature-box">
+                <div class="signature-line">
+                    <div class="title">Customer Signature</div>
+                    <div class="subtitle">@(lead?.Name ?? "Customer")</div>
+                </div>
+            </div>
+            <div class="signature-box" style="text-align: right;">
+                <div class="signature-line" style="text-align: right;">
+                    <div class="title">Authorized Signatory</div>
+                    <div class="subtitle">@(company?.CompanyName ?? "Builder")</div>
+                </div>
+            </div>
+        </div>
+
+        @* <div class="receipt-footer">
+            <p>This is a computer-generated receipt and does not require a physical signature.</p>
+            <p>Thank you for your business.</p>
+        </div> *@
+    </div>
+
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+</body>
+</html>

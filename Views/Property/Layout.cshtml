@@ -1,0 +1,1000 @@
+@model Real_Estate.Models.PropertyMediaPageViewModel
+@{
+    ViewData["Title"] = "Property Layouts";
+}
+
+<style>
+/* Switch Style */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--gray-200);
+  border: 1px solid var(--border-color);
+  -webkit-transition: .4s;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+[data-theme="dark"] .slider {
+  background-color: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #fff;
+  -webkit-transition: .4s;
+  transition: .4s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+  background: linear-gradient(135deg, var(--indigo), var(--purple));
+  border-color: transparent;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Media Grid & Cards */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.media-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.media-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.media-carousel {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  background: var(--gray-100);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .media-carousel {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.carousel-inner {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-50);
+  cursor: pointer;
+}
+
+[data-theme="dark"] .carousel-slide {
+  background: var(--bg-surface);
+}
+
+.carousel-slide img, .carousel-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.media-card:hover .carousel-slide img {
+  transform: scale(1.05);
+}
+
+.carousel-prev, .carousel-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  opacity: 0;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.media-carousel:hover .carousel-prev,
+.media-carousel:hover .carousel-next {
+  opacity: 1;
+}
+
+.carousel-prev:hover, .carousel-next:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev { left: 8px; }
+.carousel-next { right: 8px; }
+
+.carousel-indicators {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: rgba(0,0,0,0.3);
+  padding: 6px 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.carousel-indicators .indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators .indicator.active {
+  background: white;
+  transform: scale(1.3);
+}
+
+.media-actions-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 10;
+  transform: translateY(-10px);
+}
+
+.media-carousel:hover .media-actions-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.media-actions-overlay button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.95);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.2s;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.media-actions-overlay button:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.media-actions-overlay .btn-delete {
+  color: var(--danger);
+}
+
+.media-actions-overlay .btn-delete:hover {
+  background: var(--danger-light);
+}
+
+[data-theme="dark"] .media-actions-overlay button {
+  background: rgba(30,30,30,0.85);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .media-actions-overlay .btn-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.item-title-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  padding: 30px 16px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 5;
+}
+
+.media-video-placeholder, .media-file-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-lighter), var(--purple-light));
+}
+
+.media-video-placeholder svg, .media-file-placeholder svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.media-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  z-index: 10;
+}
+
+.media-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.media-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.media-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.media-type {
+  background: var(--bg-body);
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Filters Bar Enhancements */
+.filters-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-search {
+  flex: 1;
+  max-width: 320px;
+  position: relative;
+}
+
+.filter-search input {
+  width: 100%;
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px 8px 36px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.filter-search input:focus {
+  border-color: var(--primary);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.15);
+}
+
+.filter-search svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: var(--text-tertiary);
+  fill: none;
+  stroke-width: 2;
+}
+
+.filter-select {
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.filter-select:focus {
+  border-color: var(--primary);
+  background: var(--bg-surface);
+}
+
+.filter-select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Empty State */
+.empty-state {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-state:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  margin-bottom: 12px;
+}
+
+/* Modal Overrides */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-xl);
+}
+
+/* Large Preview Modal */
+#largePreviewModal .modal {
+  max-width: 90vw;
+  width: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#largePreviewModal .modal-body {
+  padding: 0;
+  position: relative;
+}
+
+#largePreviewModal .media-carousel {
+  height: 80vh;
+  background: transparent;
+}
+
+#largePreviewModal .carousel-slide img {
+  object-fit: contain;
+}
+
+#largePreviewModal .modal-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: white;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#largePreviewModal .modal-close:hover {
+  background: rgba(0,0,0,0.8);
+}
+</style>
+
+<div class="page-header">
+    <div>
+        <h1>Property Layouts</h1>
+        <div class="breadcrumb">
+            <a href="@Url.Action("Index", "Home")">Dashboard</a>
+            <span class="sep">/</span>
+            <a href="@Url.Action("Index", "Property")">Properties</a>
+            <span class="sep">/</span>
+            <span>Layouts</span>
+        </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn btn-primary" onclick="openAddMediaModal()">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Media
+        </button>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filters-bar">
+    <div class="filter-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="mediaSearch" placeholder="Search media..." onkeyup="filterMedia()" />
+    </div>
+    <select class="filter-select" id="propertyFilter" onchange="filterMedia()">
+        <option value="">All Properties</option>
+        @foreach (var prop in Model.Properties)
+        {
+            <option value="@prop.Id">@prop.HouseName</option>
+        }
+    </select>
+    <select class="filter-select" id="mediaTypeFilter" onchange="filterMedia()">
+        <option value="">All Types</option>
+        @foreach (var mt in Model.MediaTypes)
+        {
+            <option value="@mt.Id">@mt.MediaTypeName</option>
+        }
+    </select>
+</div>
+
+<!-- Media Grid -->
+<div class="media-grid" id="mediaGrid">
+    @if (Model.MediaItems != null && Model.MediaItems.Any())
+    {
+        var groupedMedia = Model.MediaItems
+            .GroupBy(m => new { m.PropertyId, m.PropertyName, m.MediaTypeId, m.MediaTypeName })
+            .OrderBy(g => g.Key.PropertyName).ThenBy(g => g.Key.MediaTypeName)
+            .ToList();
+
+        int index = 0;
+        foreach (var group in groupedMedia)
+        {
+            var items = group.OrderBy(m => m.SortOrder).ThenByDescending(m => m.Id).ToList();
+            var carouselId = $"carousel-{index}";
+
+            <div class="media-card animate-in" style="--delay: @(0.1 + (index * 0.05))s" data-property="@group.Key.PropertyId" data-type="@group.Key.MediaTypeId" data-title="@(group.Key.PropertyName.ToLower()) @(group.Key.MediaTypeName.ToLower())">
+                
+                <div class="media-carousel" id="@carouselId" data-current="0" data-count="@items.Count">
+                    <div class="carousel-inner">
+                        @foreach(var item in items)
+                        {
+                            <div class="carousel-slide" onclick="openLargePreview('@carouselId')">
+                                @if (!string.IsNullOrEmpty(item.ThumbnailPath))
+                                {
+                                    <img src="@item.ThumbnailPath" alt="@item.Title" loading="lazy" />
+                                }
+                                else if (!string.IsNullOrEmpty(item.VideoUrl))
+                                {
+                                    <div class="media-video-placeholder">
+                                        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="media-file-placeholder">
+                                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                    </div>
+                                }
+
+                                @if (item.IsFeatured)
+                                {
+                                    <span class="media-badge">Featured</span>
+                                }
+                                
+                                <div class="item-title-overlay">@item.Title</div>
+
+                                <div class="media-actions-overlay">
+                                    <button type="button" class="btn-view" onclick="event.stopPropagation(); openLargePreview('@carouselId')" title="View Large">
+                                        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                                    </button>
+                                    <button type="button" class="btn-edit" onclick="event.stopPropagation(); openEditMediaModal(@item.Id)" title="Edit">
+                                        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    </button>
+                                    <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteMedia(@item.Id)" title="Delete">
+                                        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    @if(items.Count > 1)
+                    {
+                        <button class="carousel-prev" onclick="moveCarousel('@carouselId', -1)">
+                            <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <button class="carousel-next" onclick="moveCarousel('@carouselId', 1)">
+                            <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+
+                        <div class="carousel-indicators">
+                            @for(int i=0; i<items.Count; i++)
+                            {
+                                <span class="indicator @(i==0?"active":"")" onclick="goToCarousel('@carouselId', @i)"></span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="media-info">
+                    <div class="media-title">@group.Key.PropertyName</div>
+                    <div class="media-meta">
+                        <span class="media-type">@group.Key.MediaTypeName</span>
+                        <span class="media-count" style="font-size:13px;color:var(--text-tertiary);font-weight:500;">@items.Count Item@(items.Count != 1 ? "s" : "")</span>
+                    </div>
+                </div>
+            </div>
+            
+            index++;
+        }
+    }
+    else
+    {
+        <div class="empty-state" style="grid-column: 1 / -1;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <h3>No media found</h3>
+            <p>Add images, videos, brochures, or floor plans for your properties.</p>
+        </div>
+    }
+</div>
+
+<!-- Add / Edit Media Modal -->
+<div class="modal-overlay" id="mediaModal">
+    <div class="modal" style="max-width:600px;">
+        <div class="modal-header">
+            <h2 id="mediaModalTitle">Add Media</h2>
+            <button class="modal-close" onclick="closeMediaModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="mediaForm" onsubmit="submitMedia(event)">
+            <div class="modal-body">
+                <input type="hidden" name="Id" id="mediaId" value="0" />
+
+                <div class="form-group">
+                    <label class="form-label">House Type <span style="color:var(--danger)">*</span></label>
+                    <select class="form-control" name="PropertyId" id="mediaPropertyId" required>
+                        <option value="">-- Select Type --</option>
+                        @foreach (var ht in Model.HouseTypes)
+                        {
+                            <option value="@ht.Id">@ht.TypeName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Media Type <span style="color:var(--danger)">*</span></label>
+                    <select class="form-control" name="MediaTypeId" id="mediaTypeId" required>
+                        <option value="">-- Select Type --</option>
+                        @foreach (var mt in Model.MediaTypes)
+                        {
+                            <option value="@mt.Id">@mt.MediaTypeName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" name="Title" id="mediaTitle" placeholder="e.g. 2D Floor Plan - Ground Floor" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="Description" id="mediaDescription" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Upload File(s)</label>
+                    <input type="file" class="form-control" name="UploadFiles" id="uploadFiles" multiple accept="image/*,.pdf,video/mp4" />
+                    <small style="display:block; margin-top:4px; opacity:0.7;">Supported: JPG, PNG, WEBP, PDF, MP4. Multiple files allowed for Gallery.</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">File Path / URL</label>
+                        <input type="text" class="form-control" name="FilePath" id="mediaFilePath" placeholder="/uploads/layouts/plan1.jpg" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Thumbnail Path</label>
+                        <input type="text" class="form-control" name="ThumbnailPath" id="mediaThumbnailPath" placeholder="/uploads/thumbs/plan1.jpg" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Video URL (for Video / Virtual Tour)</label>
+                    <input type="text" class="form-control" name="VideoUrl" id="mediaVideoUrl" placeholder="https://youtube.com/watch?v=..." />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">External URL</label>
+                    <input type="text" class="form-control" name="ExternalUrl" id="mediaExternalUrl" placeholder="https://..." />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex:0.5;">
+                        <label class="form-label">Sort Order</label>
+                        <input type="number" class="form-control" name="SortOrder" id="mediaSortOrder" value="0" />
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:center;gap:12px;padding-top:24px;">
+                        <span class="form-label" style="margin-bottom:0;">Featured</span>
+                        <label class="switch">
+                            <input type="checkbox" name="IsFeatured" id="mediaIsFeatured" value="1" />
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeMediaModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Media</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteMediaModal">
+    <div class="modal" style="max-width:400px;">
+        <div class="modal-header">
+            <h2>Confirm Delete</h2>
+            <button class="modal-close" onclick="closeDeleteMediaModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete this media item?</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeDeleteMediaModal()">Cancel</button>
+            <button type="button" class="btn btn-danger" onclick="confirmDeleteMedia()">Delete</button>
+        </div>
+    </div>
+</div>
+
+<!-- Large Preview Modal -->
+<div class="modal-overlay" id="largePreviewModal">
+    <div class="modal" style="max-width: 90vw; width: auto; background: transparent; border: none; box-shadow: none;">
+        <button class="modal-close" onclick="closeLargePreviewModal()" style="position: absolute; top: -40px; right: 0; color: white; background: rgba(0,0,0,0.5); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer;">
+            <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="modal-body" style="padding: 0; position: relative;">
+            <div class="media-carousel" id="largeCarousel" data-current="0" data-count="0" style="height: 80vh; max-height: 80vh;">
+                <div class="carousel-counter" id="largeCarouselCounter" style="position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.5); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; z-index: 10;">1 / 1</div>
+                <div class="carousel-inner" id="largeCarouselInner">
+                    <!-- Slides will be injected here -->
+                </div>
+                <button class="carousel-prev" onclick="moveCarousel('largeCarousel', -1)">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="carousel-next" onclick="moveCarousel('largeCarousel', 1)">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <div class="carousel-indicators" id="largeCarouselIndicators">
+                    <!-- Indicators will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+    <script>
+        let currentDeleteId = 0;
+
+        function filterMedia() {
+            const search = document.getElementById('mediaSearch').value.toLowerCase();
+            const property = document.getElementById('propertyFilter').value;
+            const type = document.getElementById('mediaTypeFilter').value;
+            const cards = document.querySelectorAll('#mediaGrid .media-card');
+
+            cards.forEach(card => {
+                const matchSearch = card.getAttribute('data-title').includes(search);
+                const matchProperty = !property || card.getAttribute('data-property') === property;
+                const matchType = !type || card.getAttribute('data-type') === type;
+                card.style.display = (matchSearch && matchProperty && matchType) ? '' : 'none';
+            });
+        }
+
+        // --- Modal Logic ---
+        function openAddMediaModal() {
+            document.getElementById('mediaModalTitle').textContent = 'Add Media';
+            document.getElementById('mediaId').value = '0';
+            document.getElementById('mediaForm').reset();
+            document.getElementById('mediaModal').classList.add('show');
+        }
+
+        function openEditMediaModal(id) {
+            fetch('@Url.Action("GetPropertyMedia", "Property")?id=' + id)
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status && res.data) {
+                        const m = res.data;
+                        document.getElementById('mediaModalTitle').textContent = 'Edit Media';
+                        document.getElementById('mediaId').value = m.id;
+                        document.getElementById('mediaPropertyId').value = m.propertyId;
+                        document.getElementById('mediaTypeId').value = m.mediaTypeId;
+                        document.getElementById('mediaTitle').value = m.title || '';
+                        document.getElementById('mediaDescription').value = m.description || '';
+                        document.getElementById('mediaFilePath').value = m.filePath || '';
+                        document.getElementById('mediaThumbnailPath').value = m.thumbnailPath || '';
+                        document.getElementById('mediaVideoUrl').value = m.videoUrl || '';
+                        document.getElementById('mediaExternalUrl').value = m.externalUrl || '';
+                        document.getElementById('mediaSortOrder').value = m.sortOrder || 0;
+                        document.getElementById('mediaIsFeatured').checked = m.isFeatured;
+                        document.getElementById('mediaModal').classList.add('show');
+                    } else {
+                        showToast(res.message || 'Failed to load media.', 'error');
+                    }
+                });
+        }
+
+        function closeMediaModal() {
+            document.getElementById('mediaModal').classList.remove('show');
+        }
+
+        function submitMedia(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const id = parseInt(document.getElementById('mediaId').value) || 0;
+            const url = id > 0 ? '@Url.Action("UpdatePropertyMedia", "Property")' : '@Url.Action("AddPropertyMedia", "Property")';
+
+            fetch(url, { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status) {
+                        showToast(data.message);
+                        closeMediaModal();
+                        setTimeout(() => location.reload(), 600);
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                });
+        }
+
+        // --- Delete Logic ---
+        function deleteMedia(id) {
+            currentDeleteId = id;
+            document.getElementById('deleteMediaModal').classList.add('show');
+        }
+
+        function closeDeleteMediaModal() {
+            document.getElementById('deleteMediaModal').classList.remove('show');
+        }
+
+        function confirmDeleteMedia() {
+            closeDeleteMediaModal();
+            fetch('@Url.Action("DeletePropertyMedia", "Property")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ id: currentDeleteId })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.status) {
+                    showToast(data.message);
+                    setTimeout(() => location.reload(), 600);
+                } else {
+                    showToast(data.message, 'error');
+                }
+            });
+        }
+
+        // --- Carousel Logic ---
+        function moveCarousel(id, dir) {
+            const carousel = document.getElementById(id);
+            let current = parseInt(carousel.getAttribute('data-current'));
+            const count = parseInt(carousel.getAttribute('data-count'));
+            
+            current += dir;
+            if(current < 0) current = count - 1;
+            if(current >= count) current = 0;
+            
+            goToCarousel(id, current);
+        }
+
+        function goToCarousel(id, index) {
+            const carousel = document.getElementById(id);
+            carousel.setAttribute('data-current', index);
+            
+            const inner = carousel.querySelector('.carousel-inner');
+            inner.style.transform = `translateX(-${index * 100}%)`;
+            
+            const indicators = carousel.querySelectorAll('.indicator');
+            indicators.forEach((ind, i) => {
+                if(i === index) ind.classList.add('active');
+                else ind.classList.remove('active');
+            });
+
+            // Update counter for large preview
+            if (id === 'largeCarousel') {
+                const counter = document.getElementById('largeCarouselCounter');
+                const count = carousel.getAttribute('data-count');
+                if (counter) {
+                    counter.textContent = `${index + 1} / ${count}`;
+                }
+            }
+        }
+
+        // Keyboard navigation for large preview
+        document.addEventListener('keydown', function(e) {
+            const largeModal = document.getElementById('largePreviewModal');
+            if (largeModal && largeModal.classList.contains('show')) {
+                if (e.key === 'Escape') {
+                    closeLargePreviewModal();
+                } else if (e.key === 'ArrowLeft') {
+                    moveCarousel('largeCarousel', -1);
+                } else if (e.key === 'ArrowRight') {
+                    moveCarousel('largeCarousel', 1);
+                }
+            }
+        });
+
+        // --- Large Preview Logic ---
+        function openLargePreview(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            const slides = carousel.querySelectorAll('.carousel-slide img');
+            const largeCarouselInner = document.getElementById('largeCarouselInner');
+            const largeCarouselIndicators = document.getElementById('largeCarouselIndicators');
+            const largeCarousel = document.getElementById('largeCarousel');
+            
+            largeCarouselInner.innerHTML = '';
+            largeCarouselIndicators.innerHTML = '';
+            
+            slides.forEach((img, i) => {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                const newImg = document.createElement('img');
+                newImg.src = img.src;
+                newImg.alt = img.alt;
+                slide.appendChild(newImg);
+                largeCarouselInner.appendChild(slide);
+                
+                const indicator = document.createElement('span');
+                indicator.className = 'indicator' + (i === 0 ? ' active' : '');
+                indicator.onclick = () => goToCarousel('largeCarousel', i);
+                largeCarouselIndicators.appendChild(indicator);
+            });
+            
+            largeCarousel.setAttribute('data-current', 0);
+            largeCarousel.setAttribute('data-count', slides.length);
+            
+            const counter = document.getElementById('largeCarouselCounter');
+            if (counter) {
+                counter.textContent = `1 / ${slides.length}`;
+            }
+            
+            const prevBtn = largeCarousel.querySelector('.carousel-prev');
+            const nextBtn = largeCarousel.querySelector('.carousel-next');
+            if (slides.length <= 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                largeCarouselIndicators.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+                largeCarouselIndicators.style.display = 'flex';
+            }
+            
+            document.getElementById('largePreviewModal').classList.add('show');
+        }
+
+        function closeLargePreviewModal() {
+            document.getElementById('largePreviewModal').classList.remove('show');
+        }
+
+        // --- Toast ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const iconPath = type === 'success' ? '<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>' : '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+            toast.innerHTML = `
+                <svg class="toast-icon" viewBox="0 0 24 24" style="stroke:var(--${type==='success'?'success':'danger'});fill:none;stroke-width:2;">${iconPath}</svg>
+                <span class="toast-message">${message}</span>
+                <span class="toast-close" onclick="this.parentElement.remove()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.animation = 'slideOutRight 0.3s ease forwards'; setTimeout(() => toast.remove(), 300); }, 4000);
+        }
+    </script>
+}

@@ -1,0 +1,717 @@
+@model Real_Estate.Models.UserPageViewModel
+@{
+    ViewData["Title"] = "Users";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/user.css" />
+}
+
+<div class="page-header">
+    <div>
+        <h1>Users</h1>
+        <div class="breadcrumb">
+            <a href="@Url.Action("Index", "Home")">Dashboard</a>
+            <span class="sep">/</span>
+            <span>Users</span>
+        </div>
+    </div>
+    <button class="btn btn-primary" onclick="openAddModal()">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add User
+    </button>
+</div>
+
+<!-- Filters -->
+<div class="filters-bar">
+    <div class="filter-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search users..." id="userSearch" onkeyup="filterTable()" />
+    </div>
+    <div class="multiselect-container" id="roleFilterMultiselect" style="min-width:200px;">
+        <div class="multiselect-trigger" onclick="toggleMultiselect('roleFilterMultiselect')">
+            <span class="multiselect-placeholder" id="roleFilterPlaceholder">All Roles</span>
+            <div class="multiselect-tags" id="roleFilterTags"></div>
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--text-tertiary);fill:none;stroke-width:2;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="multiselect-dropdown" id="roleFilterDropdownList">
+            <div class="multiselect-search-box">
+                <input type="text" placeholder="Search roles..." onkeyup="filterMultiselectOptions(this, 'roleFilterDropdownList')" />
+            </div>
+            <div class="multiselect-options">
+                @foreach (var role in Model.Roles)
+                {
+                    <label class="multiselect-option" data-value="@role.Id" data-label="@role.RoleName">
+                        <input type="checkbox" value="@role.RoleName" onchange="updateMultiselectTags('roleFilterMultiselect', 'roleFilterTags', 'roleFilterPlaceholder'); filterTable();" />
+                        <span class="checkmark"></span>
+                        <span>@role.RoleName</span>
+                    </label>
+                }
+            </div>
+        </div>
+    </div>
+    <select class="filter-select" id="statusFilter" onchange="filterTable()">
+        <option value="">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+    </select>
+</div>
+
+<!-- Users Table -->
+<div class="card">
+    <div class="table-container">
+        <table class="data-table" id="usersTable">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Mobile</th>
+                    <th>Role(s)</th>
+                    <th>State / City</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Users.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:40px;">
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <h3>No users found</h3>
+                                <p>Click "Add User" to create your first user.</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @for (int i = 0; i < Model.Users.Count; i++)
+                    {
+                        var user = Model.Users[i];
+                        var avatarBg = (i % 6) + 1;
+                        var initials = string.Join("", user.Name.Split(' ').Where(w => w.Length > 0).Select(w => w[0])).ToUpper();
+                        if (initials.Length > 2) initials = initials.Substring(0, 2);
+
+                        <tr data-role="@user.RoleNames" data-status="@(user.IsActive ? "Active" : "Inactive")">
+                            <td data-label="Id"><span class="text-muted">@user.Id</span></td>
+                            <td data-label="Name">
+                                <div class="user-cell">
+                                    @if (!string.IsNullOrEmpty(user.UserImage))
+                                    {
+                                        <img src="@user.UserImage" alt="@user.Name" class="avatar" style="width:36px;height:36px;border-radius:50%;object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="avatar bg-@avatarBg">@initials</div>
+                                    }
+                                    <div>
+                                        <span class="name">@user.Name</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Username"><span class="text-muted">@user.Username</span></td>
+                            <td data-label="Mobile"><span class="text-muted">@user.Mobile</span></td>
+                            <td data-label="Role(s)">
+                                @if (!string.IsNullOrEmpty(user.RoleNames))
+                                {
+                                    @foreach (var role in user.RoleNames.Split(',').Select(r => r.Trim()))
+                                    {
+                                        <span class="badge badge-primary" style="margin:2px 2px;">@role</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted text-sm">No Role</span>
+                                }
+                            </td>
+                            <td data-label="State / City">
+                                @if (!string.IsNullOrEmpty(user.StateName))
+                                {
+                                    <span class="text-sm">@user.StateName</span>
+                                    @if (!string.IsNullOrEmpty(user.CityName))
+                                    {
+                                        <br /><span class="text-muted text-sm">@user.CityName</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted text-sm">—</span>
+                                }
+                            </td>
+                            <td data-label="Status">
+                                <span class="badge @(user.IsActive ? "badge-success" : "badge-danger")">
+                                    @(user.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td data-label="Actions">
+                                <div class="action-btns">
+                                    <button class="btn-icon btn-sm" title="Edit" onclick="openEditModal(@user.Id)">
+                                        <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    </button>
+                                    <button class="btn-icon btn-sm delete" title="Delete" onclick="deleteUser(@user.Id, '@user.Name')">
+                                        <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination" id="paginationBar" style="display:none;">
+        <div class="pagination-info">
+            <span id="paginationInfo"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <div style="display:flex;align-items:center;gap:6px;">
+                <label class="text-muted text-sm" for="userPageSizeSelect">Rows:</label>
+                <select class="filter-select" id="userPageSizeSelect" onchange="changePageSize()" style="min-width:auto;padding:5px 10px;font-size:0.82rem;">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            <div class="pagination-btns" id="paginationBtns"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit User Modal -->
+<div class="modal-overlay" id="userModal">
+    <div class="modal" style="max-width: 600px;">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New User</h2>
+            <button class="modal-close" onclick="closeUserModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="userForm" onsubmit="return submitUser(event)" enctype="multipart/form-data">
+            <input type="hidden" name="Id" id="userId" value="0" />
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Full Name <span style="color:var(--danger);">*</span></label>
+                    <input type="text" class="form-control" name="Name" id="userName" placeholder="Enter full name" required />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Username <span style="color:var(--danger);">*</span></label>
+                        <input type="text" class="form-control" name="Username" id="userUsername" placeholder="Enter username" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password <span style="color:var(--danger);">*</span></label>
+                        <input type="text" class="form-control" name="Password" id="userPassword" placeholder="Enter password" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Mobile</label>
+                        <input type="text" class="form-control" name="Mobile" id="userMobile" placeholder="Enter mobile number" maxlength="15" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-control" name="IsActive" id="userIsActive">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <select class="form-control" name="Gender" id="userGender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" name="DOB" id="userDOB" />
+                    </div>
+                </div>
+
+                <!-- Role Multiselect -->
+                <div class="form-group">
+                    <label class="form-label">Roles <span style="color:var(--danger);">*</span></label>
+                    <div class="multiselect-container" id="roleMultiselect">
+                        <div class="multiselect-trigger" onclick="toggleMultiselect('roleMultiselect')">
+                            <span class="multiselect-placeholder" id="rolePlaceholder">Select roles...</span>
+                            <div class="multiselect-tags" id="roleTags"></div>
+                            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--text-tertiary);fill:none;stroke-width:2;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                        <div class="multiselect-dropdown" id="roleDropdownList">
+                            <div class="multiselect-search-box">
+                                <input type="text" placeholder="Search roles..." onkeyup="filterMultiselectOptions(this, 'roleDropdownList')" />
+                            </div>
+                            <div class="multiselect-options">
+                                @foreach (var role in Model.Roles)
+                                {
+                                    <label class="multiselect-option" data-value="@role.Id" data-label="@role.RoleName">
+                                        <input type="checkbox" name="SelectedRoles" value="@role.Id" onchange="updateMultiselectTags('roleMultiselect', 'roleTags', 'rolePlaceholder')" />
+                                        <span class="checkmark"></span>
+                                        <span>@role.RoleName</span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">State</label>
+                        <select class="form-control" name="StateId" id="userStateId" onchange="loadCities()">
+                            <option value="">Select State</option>
+                            @foreach (var state in Model.States)
+                            {
+                                <option value="@state.Id">@state.StateName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <select class="form-control" name="CityId" id="userCityId">
+                            <option value="">Select City</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <textarea class="form-control" name="Address" id="userAddress" placeholder="Enter address" rows="2" style="resize:vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">User Image</label>
+                    <input type="file" class="form-control" name="UserImageFile" id="userImageFile" accept="image/*" onchange="previewUserImage(this)" />
+                    <input type="hidden" name="UserImage" id="userImagePath" />
+                    <div id="userImagePreview" style="margin-top:10px; display:none;">
+                        <img src="" id="userImagePreviewImg" style="max-width:100px; max-height:100px; border-radius:50%; object-fit:cover;" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeUserModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span id="submitBtnText">Save User</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal" style="max-width: 420px;">
+        <div class="modal-header">
+            <h2>Confirm Delete</h2>
+            <button class="modal-close" onclick="closeDeleteModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body" style="text-align:center;">
+            <div style="width:56px;height:56px;border-radius:50%;background:var(--danger-light);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                <svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:var(--danger);fill:none;stroke-width:1.8;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <p>Are you sure you want to delete <strong id="deleteUserName"></strong>?</p>
+            <p class="text-muted text-sm mt-1">This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer" style="justify-content:center;">
+            <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+            <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">
+                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Delete
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+    <script>
+        let editMode = false;
+        let deleteUserId = 0;
+
+        // ── Open Add Modal ──
+        function openAddModal() {
+            editMode = false;
+            document.getElementById('modalTitle').textContent = 'Add New User';
+            document.getElementById('submitBtnText').textContent = 'Save User';
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = '0';
+            document.getElementById('userCityId').innerHTML = '<option value="">Select City</option>';
+            document.getElementById('userImagePath').value = '';
+            document.getElementById('userImagePreview').style.display = 'none';
+
+            // Clear multiselect
+            document.querySelectorAll('#roleMultiselect input[type="checkbox"]').forEach(cb => cb.checked = false);
+            updateMultiselectTags('roleMultiselect', 'roleTags', 'rolePlaceholder');
+
+            document.getElementById('userModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ── Open Edit Modal ──
+        function openEditModal(id) {
+            editMode = true;
+            document.getElementById('modalTitle').textContent = 'Edit User';
+            document.getElementById('submitBtnText').textContent = 'Update User';
+
+            fetch('@Url.Action("GetUser", "User")?id=' + id)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status) {
+                        const user = data.data;
+                        document.getElementById('userId').value = user.id;
+                        document.getElementById('userName').value = user.name;
+                        document.getElementById('userUsername').value = user.username;
+                        document.getElementById('userPassword').value = user.password || '';
+                        document.getElementById('userMobile').value = user.mobile || '';
+                        document.getElementById('userIsActive').value = user.isActive.toString();
+                        document.getElementById('userAddress').value = user.address || '';
+                        document.getElementById('userGender').value = user.gender || '';
+                        document.getElementById('userDOB').value = user.dob ? user.dob.substring(0, 10) : '';
+                        
+                        if (user.userImage) {
+                            document.getElementById('userImagePath').value = user.userImage;
+                            document.getElementById('userImagePreviewImg').src = user.userImage;
+                            document.getElementById('userImagePreview').style.display = 'block';
+                        } else {
+                            document.getElementById('userImagePath').value = '';
+                            document.getElementById('userImagePreview').style.display = 'none';
+                        }
+
+                        // Set state and load cities
+                        if (user.stateId) {
+                            document.getElementById('userStateId').value = user.stateId;
+                            loadCities(user.cityId);
+                        }
+
+                        // Set roles
+                        document.querySelectorAll('#roleMultiselect input[type="checkbox"]').forEach(cb => {
+                            cb.checked = user.roleIds && user.roleIds.includes(parseInt(cb.value));
+                        });
+                        updateMultiselectTags('roleMultiselect', 'roleTags', 'rolePlaceholder');
+
+                        document.getElementById('userModal').classList.add('show');
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                })
+                .catch(err => showToast('Error loading user data', 'error'));
+        }
+
+        // ── Close User Modal ──
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // ── Preview User Image ──
+        function previewUserImage(input) {
+            const preview = document.getElementById('userImagePreview');
+            const img = document.getElementById('userImagePreviewImg');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // ── Submit User Form ──
+        function submitUser(e) {
+            e.preventDefault();
+
+            const form = document.getElementById('userForm');
+            const formData = new FormData(form);
+
+            const url = editMode
+                ? '@Url.Action("UpdateUser", "User")'
+                : '@Url.Action("AddUser", "User")';
+
+            fetch(url, {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status) {
+                    showToast(data.message, 'success');
+                    closeUserModal();
+                    setTimeout(() => location.reload(), 800);
+                } else {
+                    showToast(data.message, 'error');
+                }
+            })
+            .catch(err => showToast('Something went wrong!', 'error'));
+
+            return false;
+        }
+
+        // ── Delete User ──
+        function deleteUser(id, name) {
+            deleteUserId = id;
+            document.getElementById('deleteUserName').textContent = name;
+            document.getElementById('deleteModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function confirmDelete() {
+            const formData = new FormData();
+            formData.append('id', deleteUserId);
+
+            fetch('@Url.Action("DeleteUser", "User")', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status) {
+                    showToast(data.message, 'success');
+                    closeDeleteModal();
+                    setTimeout(() => location.reload(), 800);
+                } else {
+                    showToast(data.message, 'error');
+                }
+            })
+            .catch(err => showToast('Something went wrong!', 'error'));
+        }
+
+        // ── Load Cities (cascading) ──
+        function loadCities(selectedCityId = null) {
+            const stateId = document.getElementById('userStateId').value;
+            const citySelect = document.getElementById('userCityId');
+            citySelect.innerHTML = '<option value="">Select City</option>';
+
+            if (!stateId) return;
+
+            fetch('@Url.Action("GetCitiesByState", "User")?stateId=' + stateId)
+                .then(res => res.json())
+                .then(cities => {
+                    cities.forEach(city => {
+                        const opt = document.createElement('option');
+                        opt.value = city.id;
+                        opt.textContent = city.cityName;
+                        if (selectedCityId && city.id == selectedCityId) opt.selected = true;
+                        citySelect.appendChild(opt);
+                    });
+                });
+        }
+
+        // ── Multiselect Functions ──
+        function toggleMultiselect(containerId) {
+            const container = document.getElementById(containerId);
+            container.classList.toggle('open');
+        }
+
+        function updateMultiselectTags(containerId, tagsId, placeholderId) {
+            const container = document.getElementById(containerId);
+            const tagsDiv = document.getElementById(tagsId);
+            const placeholder = document.getElementById(placeholderId);
+            const checked = container.querySelectorAll('input[type="checkbox"]:checked');
+
+            tagsDiv.innerHTML = '';
+
+            if (checked.length === 0) {
+                placeholder.style.display = 'block';
+            } else {
+                placeholder.style.display = 'none';
+                checked.forEach(cb => {
+                    const label = cb.closest('.multiselect-option').getAttribute('data-label');
+                    const tag = document.createElement('span');
+                    tag.className = 'multiselect-tag';
+                    tag.innerHTML = `${label} <span class="remove-tag" onclick="event.stopPropagation(); removeTag('${containerId}', '${cb.value}', '${tagsId}', '${placeholderId}')">
+                        <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </span>`;
+                    tagsDiv.appendChild(tag);
+                });
+            }
+        }
+
+        function removeTag(containerId, value, tagsId, placeholderId) {
+            const container = document.getElementById(containerId);
+            const cb = container.querySelector(`input[value="${value}"]`);
+            if (cb) cb.checked = false;
+            updateMultiselectTags(containerId, tagsId, placeholderId);
+        }
+
+        function filterMultiselectOptions(input, dropdownId) {
+            const filter = input.value.toLowerCase();
+            const options = document.querySelectorAll(`#${dropdownId} .multiselect-option`);
+            options.forEach(opt => {
+                const label = opt.getAttribute('data-label').toLowerCase();
+                opt.style.display = label.includes(filter) ? 'flex' : 'none';
+            });
+        }
+
+        // Close multiselect on outside click
+        document.addEventListener('click', function (e) {
+            document.querySelectorAll('.multiselect-container.open').forEach(container => {
+                if (!container.contains(e.target)) {
+                    container.classList.remove('open');
+                }
+            });
+        });
+
+        // ── Pagination State ──
+        let currentPage = 1;
+        let pageSize    = 10;
+
+        // ── Table Filter ──
+        function filterTable() {
+            const search = document.getElementById('userSearch').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            // Get selected roles from multiselect checkboxes
+            const selectedRoles = [];
+            document.querySelectorAll('#roleFilterMultiselect input[type="checkbox"]:checked').forEach(cb => {
+                selectedRoles.push(cb.value);
+            });
+
+            const rows = document.querySelectorAll('#usersTable tbody tr[data-role]');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const role = row.getAttribute('data-role') || '';
+                const status = row.getAttribute('data-status') || '';
+
+                const matchSearch = text.includes(search);
+                const matchRole = selectedRoles.length === 0 || selectedRoles.some(r => role.includes(r));
+                const matchStatus = !statusFilter || status === statusFilter;
+
+                row.setAttribute('data-filtered', (matchSearch && matchRole && matchStatus) ? '1' : '0');
+            });
+
+            currentPage = 1;
+            renderPagination();
+        }
+
+        // ── Pagination Logic ──
+        function getFilteredRows() {
+            return [...document.querySelectorAll('#usersTable tbody tr[data-role]')]
+                .filter(r => r.getAttribute('data-filtered') !== '0');
+        }
+
+        function renderPagination() {
+            const filteredRows = getFilteredRows();
+            const total        = filteredRows.length;
+            const totalPages   = Math.max(1, Math.ceil(total / pageSize));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * pageSize;
+            const end   = start + pageSize;
+
+            // Hide all data rows, then show current page
+            document.querySelectorAll('#usersTable tbody tr[data-role]').forEach(r => r.style.display = 'none');
+            filteredRows.forEach((row, idx) => {
+                row.style.display = (idx >= start && idx < end) ? '' : 'none';
+            });
+
+            // Update info
+            const showing = total === 0 ? 0 : start + 1;
+            const showEnd = Math.min(end, total);
+            document.getElementById('paginationInfo').textContent = `Showing ${showing} to ${showEnd} of ${total} entries`;
+
+            // Show/hide bar
+            document.getElementById('paginationBar').style.display = total > 0 ? '' : 'none';
+
+            // Render buttons
+            const btnsDiv = document.getElementById('paginationBtns');
+            btnsDiv.innerHTML = '';
+
+            const addBtn = (label, pg, isActive, isDisabled, isSvg) => {
+                const btn = document.createElement('button');
+                if (isSvg) btn.innerHTML = label;
+                else       btn.textContent = label;
+                if (isActive)   btn.classList.add('active');
+                if (isDisabled) btn.disabled = true;
+                btn.addEventListener('click', () => { currentPage = pg; renderPagination(); });
+                btnsDiv.appendChild(btn);
+            };
+
+            addBtn('<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>', currentPage - 1, false, currentPage === 1, true);
+
+            // Smart page range
+            let pages = [];
+            if (totalPages <= 7) {
+                for (let i = 1; i <= totalPages; i++) pages.push(i);
+            } else {
+                pages.push(1);
+                if (currentPage > 3) pages.push('...');
+                for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) pages.push(i);
+                if (currentPage < totalPages - 2) pages.push('...');
+                pages.push(totalPages);
+            }
+
+            pages.forEach(p => {
+                if (p === '...') {
+                    const dots = document.createElement('span');
+                    dots.textContent = '…';
+                    dots.style.cssText = 'padding:0 4px;color:var(--text-tertiary);';
+                    btnsDiv.appendChild(dots);
+                } else {
+                    addBtn(String(p), p, p === currentPage, false, false);
+                }
+            });
+
+            addBtn('<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>', currentPage + 1, false, currentPage === totalPages, true);
+        }
+
+        function changePageSize() {
+            pageSize    = parseInt(document.getElementById('userPageSizeSelect').value);
+            currentPage = 1;
+            renderPagination();
+        }
+
+        // ── Init pagination on load ──
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#usersTable tbody tr[data-role]').forEach(r => r.setAttribute('data-filtered', '1'));
+            renderPagination();
+        });
+
+        // ── Toast Notification ──
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const iconPath = type === 'success'
+                ? '<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>'
+                : '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+
+            toast.innerHTML = `
+                <svg class="toast-icon" viewBox="0 0 24 24" style="stroke:var(--${type === 'success' ? 'success' : 'danger'});fill:none;stroke-width:2;">
+                    ${iconPath}
+                </svg>
+                <span class="toast-message">${message}</span>
+                <span class="toast-close" onclick="this.parentElement.remove()">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+}

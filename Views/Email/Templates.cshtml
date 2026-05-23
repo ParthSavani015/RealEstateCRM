@@ -1,0 +1,295 @@
+@model List<Real_Estate.Models.EmailTemplateModel>
+@{
+    ViewData["Title"] = "Email Templates";
+}
+
+<div class="email-container">
+    <!--  Page Header  -->
+    <div class="page-header">
+        <div>
+            <h1>Email Templates</h1>
+            <div class="breadcrumb">
+                <a href="@Url.Action("Index", "Home")">Dashboard</a>
+                <span>/</span>
+                <a href="@Url.Action("Index", "Email")">Email Hub</a>
+                <span>/</span>
+                <span style="color:var(--email-text)">Templates</span>
+            </div>
+        </div>
+        <div style="display:flex;gap:12px;">
+            <button class="btn btn-primary" onclick="openAddModal()">
+                <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Template
+            </button>
+            <a href="/Email" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"><polyline points="15 18 9 12 15 6"/></svg>
+                Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!--  Templates List  -->
+    <div class="card">
+        <div class="card-header">
+            <h2>
+                <div class="stat-icon primary" style="width:32px;height:32px;border-radius:8px">
+                    <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                Manage Templates
+                <span class="badge badge-secondary" style="margin-left:8px">@Model.Count Total</span>
+            </h2>
+        </div>
+        <div class="card-body" style="padding:0">
+            @if (Model.Any())
+            {
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Template Name</th>
+                                <th>Subject Line</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                                <th style="width:120px;text-align:right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var template in Model)
+                            {
+                                <tr data-id="@template.Id">
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:12px">
+                                            <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(79, 125, 243, 0.08);color:var(--email-primary)">
+                                                <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                            </div>
+                                            <div>
+                                                <div style="font-weight:700;color:var(--email-dark)">@template.TemplateName</div>
+                                                <div style="font-size:0.75rem;color:var(--email-text-muted)">ID: #@template.Id</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="@template.Subject">
+                                            @template.Subject
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (template.IsActive)
+                                        {
+                                            <span class="badge badge-success">
+                                                <span style="width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:2px"></span>
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">Inactive</span>
+                                        }
+                                    </td>
+                                    <td>@template.DOM.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                    <td>
+                                        <div style="display:flex;justify-content:flex-end;gap:8px">
+                                            <button class="btn-icon" onclick="editTemplate(@template.Id)" title="Edit">
+                                                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                            </button>
+                                            <button class="btn-icon delete" onclick="deleteTemplate(@template.Id)" title="Delete">
+                                                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div style="width:80px;height:80px;background:var(--email-surface-alt);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px">
+                        <svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:var(--email-text-muted);fill:none;stroke-width:1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3>No Email Templates</h3>
+                    <p>Create templates for automated emails like welcome messages, booking confirmations, or status updates.</p>
+                    <button class="btn btn-primary" onclick="openAddModal()">
+                        Create First Template
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!--  Template Modal (Custom Overlay)  -->
+<div class="modal-overlay" id="templateModal">
+    <div class="modal" style="max-width: 800px;">
+        <div class="modal-header">
+            <h2 id="modalTitle">Create New Template</h2>
+            <button class="modal-close" onclick="closeModal()">
+                <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="templateForm">
+                <input type="hidden" id="templateId" value="0">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Template Name</label>
+                        <input type="text" class="form-control" name="TemplateName" id="templateName" placeholder="e.g. Welcome Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="display:block;margin-bottom:8px">Status</label>
+                        <label class="email-switch">
+                            <input type="checkbox" class="email-switch-input" id="isActive" checked>
+                            <span class="email-switch-label">Template Active</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Subject Line</label>
+                    <input type="text" class="form-control" name="Subject" id="subject" placeholder="e.g. Welcome to {{CompanyName}}" required>
+                    <div class="form-hint">Tip: Use <code>{{VariableName}}</code> for dynamic content.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Body Content (HTML)</label>
+                    <textarea class="form-control" name="Body" id="body" rows="12" placeholder="HTML structure with {{Placeholders}}" required style="font-family:'Fira Code', monospace;font-size:0.85rem;"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="saveTemplate()" id="saveTemplateBtn">
+                Save Template
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/email.css" />
+}
+
+@section Scripts {
+    <script>
+        function openAddModal() {
+            document.getElementById('templateId').value = '0';
+            document.getElementById('templateName').value = '';
+            document.getElementById('subject').value = '';
+            document.getElementById('body').value = '';
+            document.getElementById('isActive').checked = true;
+            document.getElementById('modalTitle').textContent = 'Create New Template';
+            document.getElementById('templateModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('templateModal').classList.remove('show');
+        }
+
+        function editTemplate(id) {
+            fetch('/Email/GetTemplate?id=' + id)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status) {
+                        document.getElementById('templateId').value = data.data.id;
+                        document.getElementById('templateName').value = data.data.templateName;
+                        document.getElementById('subject').value = data.data.subject;
+                        document.getElementById('body').value = data.data.body;
+                        document.getElementById('isActive').checked = data.data.isActive;
+                        document.getElementById('modalTitle').textContent = 'Edit Template: ' + data.data.templateName;
+                        document.getElementById('templateModal').classList.add('show');
+                    }
+                });
+        }
+
+        function saveTemplate() {
+            const form = document.getElementById('templateForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const btn = document.getElementById('saveTemplateBtn');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            const data = {
+                Id: parseInt(document.getElementById('templateId').value) || 0,
+                TemplateName: document.getElementById('templateName').value,
+                Subject: document.getElementById('subject').value,
+                Body: document.getElementById('body').value,
+                IsActive: document.getElementById('isActive').checked
+            };
+
+            fetch('/Email/SaveTemplate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(r => r.json())
+            .then(result => {
+                if (result.status) {
+                    showToast(result.message, 'success');
+                    closeModal();
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                    showToast(result.message, 'error');
+                }
+            })
+            .catch(() => {
+                btn.disabled = false;
+                btn.textContent = originalText;
+                showToast('An error occurred while saving.', 'error');
+            });
+        }
+
+        function deleteTemplate(id) {
+            if (!confirm('Are you sure? This template will be permanently removed.')) return;
+
+            fetch('/Email/DeleteTemplate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: id })
+            })
+            .then(r => r.json())
+            .then(result => {
+                if (result.status) {
+                    showToast(result.message, 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showToast(result.message, 'error');
+                }
+            });
+        }
+
+        function showToast(message, type) {
+            let container = document.querySelector('.email-toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.className = 'email-toast-container';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.className = 'email-toast ' + (type || '');
+            toast.innerHTML = `
+                <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--email-primary);color:white">
+                        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <span>${message}</span>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.transform = 'translateX(120%)';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+}

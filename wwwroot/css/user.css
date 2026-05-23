@@ -1,0 +1,372 @@
+/* ================================================================
+   User Page Styles
+   ================================================================ */
+
+/* ── Multiselect Component ── */
+.multiselect-container {
+    position: relative;
+}
+
+.multiselect-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    flex-wrap: wrap;
+}
+
+.multiselect-trigger:hover {
+    border-color: var(--gray-400);
+}
+
+.multiselect-container.open .multiselect-trigger {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.12);
+}
+
+.multiselect-placeholder {
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    flex: 1;
+}
+
+.multiselect-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1;
+}
+
+.multiselect-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: var(--primary-lighter);
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.multiselect-tag .remove-tag {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+}
+
+.multiselect-tag .remove-tag:hover {
+    opacity: 1;
+}
+
+.multiselect-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    max-height: 240px;
+    display: none;
+}
+
+.multiselect-container.open .multiselect-dropdown {
+    display: block;
+}
+
+.multiselect-search-box {
+    padding: 8px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.multiselect-search-box input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-body);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.multiselect-search-box input:focus {
+    border-color: var(--primary);
+}
+
+.multiselect-options {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.multiselect-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    transition: background var(--transition-fast);
+}
+
+.multiselect-option:hover {
+    background: var(--bg-surface-hover);
+}
+
+.multiselect-option input[type="checkbox"] {
+    display: none;
+}
+
+.multiselect-option .checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.multiselect-option input:checked + .checkmark {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.multiselect-option input:checked + .checkmark::after {
+    content: '';
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-top: -2px;
+}
+
+/* ── Toast Notification ── */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-xl);
+    min-width: 300px;
+    max-width: 420px;
+    animation: slideInRight 0.3s ease;
+}
+
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+
+.toast .toast-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.toast .toast-message {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.toast .toast-close {
+    cursor: pointer;
+    color: var(--text-tertiary);
+    transition: color var(--transition-fast);
+}
+
+.toast .toast-close:hover {
+    color: var(--text-primary);
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(60px); }
+}
+
+/* ================================================================
+   Responsive - Laptop & Mobile
+   ================================================================ */
+
+/* ── Tablet (max-width: 1024px) ── */
+@media (max-width: 1024px) {
+    .filters-bar .multiselect-container {
+        min-width: 160px !important;
+    }
+}
+
+/* ── Mobile (max-width: 768px) ── */
+@media (max-width: 768px) {
+    /* Modal sizing */
+    #userModal .modal,
+    #deleteModal .modal {
+        max-width: calc(100vw - 32px) !important;
+        width: 100%;
+        margin: 16px;
+    }
+
+    #userModal .modal-body {
+        max-height: calc(100vh - 180px);
+        overflow-y: auto;
+    }
+
+    /* Form rows stack */
+    #userModal .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Toast reposition */
+    .toast-container {
+        top: auto;
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+        align-items: stretch;
+    }
+
+    .toast {
+        min-width: auto;
+        max-width: none;
+    }
+
+    /* Table - Card View */
+    #usersTable thead {
+        display: none;
+    }
+
+    #usersTable tbody tr {
+        display: block;
+        margin-bottom: 16px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: 12px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    #usersTable tbody tr:hover {
+        background: var(--bg-surface);
+    }
+
+    #usersTable td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-light);
+        font-size: 0.9rem;
+    }
+
+    #usersTable td:last-child {
+        border-bottom: none;
+    }
+
+    #usersTable td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-right: 12px;
+        flex-shrink: 0;
+    }
+
+    /* Keep user-cell inline on mobile */
+    #usersTable td .user-cell {
+        justify-content: flex-end;
+        flex: 1;
+    }
+
+    /* Action buttons row */
+    #usersTable td .action-btns {
+        justify-content: flex-end;
+    }
+
+    /* Pagination */
+    .pagination {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .pagination > div {
+        justify-content: center !important;
+    }
+
+    /* Multiselect dropdown fix for small screens */
+    .multiselect-dropdown {
+        z-index: 200;
+    }
+}
+
+/* ── Small Mobile (max-width: 480px) ── */
+@media (max-width: 480px) {
+    .page-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .page-header .btn-primary svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .filters-bar .filter-search svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #usersTable tbody tr {
+        margin-bottom: 12px;
+        padding: 10px;
+    }
+
+    #usersTable td {
+        font-size: 0.85rem;
+        padding: 6px 0;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+}

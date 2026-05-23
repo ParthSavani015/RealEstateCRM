@@ -1,0 +1,591 @@
+@model Real_Estate.Models.CompanyProfileViewModel
+@{
+    ViewData["Title"] = "Company Profile";
+    var company = Model.Company;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Company Profile</h1>
+        <div class="breadcrumb">
+            <a href="@Url.Action("Index", "Home")">Dashboard</a>
+            <span class="sep">/</span>
+            <span>Settings</span>
+            <span class="sep">/</span>
+            <span>Company Profile</span>
+        </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+        <a href="@Url.Action("ProjectDetails", "Settings")" class="btn btn-outline">
+            <svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-4h6v4"/></svg>
+            Project Details
+        </a>
+        <button class="btn btn-primary" onclick="submitCompanyForm()">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Save Changes
+        </button>
+    </div>
+</div>
+
+<div class="company-profile-layout">
+
+    <!-- LEFT: Logo & Preview Card -->
+    <div class="company-side-panel">
+
+        <!-- Logo Upload Card -->
+        <div class="card cp-logo-card">
+            <div class="card-header">
+                <h2>
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Company Logo
+                </h2>
+            </div>
+            <div class="card-body" style="text-align:center;">
+                <div class="logo-preview-wrap" id="logoPreviewWrap">
+                    @if (!string.IsNullOrEmpty(company.Logo))
+                    {
+                        <img src="@company.Logo" alt="Company Logo" id="logoPreviewImg" class="logo-preview-img" />
+                    }
+                    else
+                    {
+                        <div class="logo-placeholder" id="logoPlaceholder">
+                            <svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-4h6v4"/></svg>
+                            <span>No Logo</span>
+                        </div>
+                        <img src="" alt="Company Logo" id="logoPreviewImg" class="logo-preview-img" style="display:none;" />
+                    }
+                </div>
+
+                <div class="logo-actions">
+                    <label class="btn btn-outline btn-sm" for="LogoFile" style="cursor:pointer;">
+                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        Upload Logo
+                    </label>
+                    <input type="file" id="LogoFile" name="LogoFile" accept="image/*" style="display:none;" onchange="previewLogo(this)" />
+
+                    @if (!string.IsNullOrEmpty(company.Logo))
+                    {
+                        <button type="button" class="btn btn-ghost btn-sm" id="removeLogoBtn" onclick="removeLogo(@company.Id)" style="color:var(--danger);">
+                            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+                            Remove
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-ghost btn-sm" id="removeLogoBtn" onclick="removeLogo(@company.Id)" style="color:var(--danger);display:none;">
+                            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+                            Remove
+                        </button>
+                    }
+                </div>
+                <p class="text-muted text-sm mt-2">PNG, JPG or SVG. Max 2MB.</p>
+            </div>
+        </div>
+
+        <!-- Info Summary Card -->
+        <div class="card cp-info-card mt-3">
+            <div class="card-body">
+                <div class="cp-info-row">
+                    <span class="cp-info-label">Status</span>
+                    <span class="badge badge-success">Active</span>
+                </div>
+                @if (company.DOC.HasValue)
+                {
+                    <div class="cp-info-row">
+                        <span class="cp-info-label">Created On</span>
+                        <span class="text-sm">@company.DOC.Value.ToString("dd MMM yyyy")</span>
+                    </div>
+                }
+                @if (company.DOM.HasValue)
+                {
+                    <div class="cp-info-row">
+                        <span class="cp-info-label">Last Updated</span>
+                        <span class="text-sm">@company.DOM.Value.ToString("dd MMM yyyy")</span>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(company.StateName))
+                {
+                    <div class="cp-info-row">
+                        <span class="cp-info-label">Location</span>
+                        <span class="text-sm">@company.CityName, @company.StateName</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="company-main-panel">
+        <form id="companyForm" enctype="multipart/form-data">
+            <input type="hidden" name="Id" id="companyId" value="@company.Id" />
+
+            <!-- Basic Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-4h6v4"/></svg>
+                        Basic Information
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Company Name <span style="color:var(--danger)">*</span></label>
+                            <input type="text" class="form-control" name="CompanyName" id="companyName"
+                                   value="@company.CompanyName" placeholder="Enter company name" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Owner Name <span style="color:var(--danger)">*</span></label>
+                            <input type="text" class="form-control" name="OwnerName" id="ownerName"
+                                   value="@company.OwnerName" placeholder="Enter owner / director name" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">GST Number</label>
+                        <div style="position:relative;">
+                            <svg viewBox="0 0 24 24" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text-tertiary);fill:none;stroke-width:2;"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            <input type="text" class="form-control" name="GSTNumber" id="gstNumber"
+                                   value="@company.GSTNumber" placeholder="e.g. 27AABCU9603R1ZX"
+                                   style="padding-left:38px;" maxlength="17" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.8 19.8 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+                        Contact Details
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <div style="position:relative;">
+                                <svg viewBox="0 0 24 24" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text-tertiary);fill:none;stroke-width:2;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <input type="email" class="form-control" name="Email" id="email"
+                                       value="@company.Email" placeholder="company@example.com"
+                                       style="padding-left:38px;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mobile Number</label>
+                            <div style="position:relative;">
+                                <svg viewBox="0 0 24 24" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text-tertiary);fill:none;stroke-width:2;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                <input type="text" class="form-control" name="Mobile" id="mobile"
+                                       value="@company.Mobile" placeholder="+91 98765 43210"
+                                       style="padding-left:38px;" maxlength="15" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address Details -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Address Details
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">State</label>
+                            <select class="form-control" name="StateId" id="stateId" onchange="loadCities()">
+                                <option value="">Select State</option>
+                                @foreach (var state in Model.States)
+                                {
+                                    if (company.StateId == state.Id)
+                                    {
+                                        <option value="@state.Id" selected="selected">@state.StateName</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@state.Id">@state.StateName</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <select class="form-control" name="CityId" id="cityId">
+                                <option value="">Select City</option>
+                                @if (company.CityId.HasValue && !string.IsNullOrEmpty(company.CityName))
+                                {
+                                    <option value="@company.CityId" selected>@company.CityName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Full Address</label>
+                        <textarea class="form-control" name="Address" id="address"
+                                  placeholder="Enter registered office address" rows="3"
+                                  style="resize:vertical;">@company.Address</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div style="display:flex;gap:12px;justify-content:flex-end;margin-bottom:24px;">
+                <button type="button" class="btn btn-outline" onclick="resetForm()">
+                    <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.36"/></svg>
+                    Reset
+                </button>
+                <button type="button" class="btn btn-primary" onclick="submitCompanyForm()">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+<style>
+    /* ── Company Profile Layout ── */
+    .company-profile-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    @@media (max-width: 900px) {
+        .company-profile-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .company-side-panel {
+        position: sticky;
+        top: calc(var(--header-height) + 24px);
+    }
+
+    /* ── Logo Card ── */
+    .cp-logo-card .card-header h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+    }
+
+    .cp-logo-card .card-header h2 svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--primary);
+        fill: none;
+        stroke-width: 2;
+    }
+
+    .logo-preview-wrap {
+        width: 140px;
+        height: 140px;
+        border-radius: var(--radius-lg);
+        border: 2px dashed var(--border-color);
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: var(--bg-body);
+        transition: border-color var(--transition-fast);
+    }
+
+    .logo-preview-wrap:hover {
+        border-color: var(--primary);
+    }
+
+    .logo-preview-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8px;
+    }
+
+    .logo-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-tertiary);
+    }
+
+    .logo-placeholder svg {
+        width: 40px;
+        height: 40px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.5;
+    }
+
+    .logo-placeholder span {
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .logo-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .logo-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* ── Info Summary Card ── */
+    .cp-info-card .card-body {
+        padding: 12px 16px;
+    }
+
+    .cp-info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-light);
+        gap: 8px;
+    }
+
+    .cp-info-row:last-child {
+        border-bottom: none;
+    }
+
+    .cp-info-label {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    /* ── Form Card Headers ── */
+    .company-main-panel .card-header h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+    }
+
+    .company-main-panel .card-header h2 svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--primary);
+        fill: none;
+        stroke-width: 2;
+    }
+
+    .mb-4 { margin-bottom: 20px; }
+    .mt-3 { margin-top: 16px; }
+
+    /* ── Toast ── */
+    .toast-container {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .toast {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        border-radius: var(--radius-md);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-xl);
+        min-width: 300px;
+        animation: slideInRight 0.3s ease;
+    }
+
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error   { border-left: 4px solid var(--danger); }
+
+    .toast-icon { width: 24px; height: 24px; flex-shrink: 0; }
+    .toast-message { flex: 1; font-size: 0.9rem; font-weight: 500; }
+    .toast-close { cursor: pointer; color: var(--text-tertiary); transition: color var(--transition-fast); }
+    .toast-close:hover { color: var(--text-primary); }
+
+    @@keyframes slideInRight  { from { opacity:0; transform:translateX(60px); } to { opacity:1; transform:translateX(0); } }
+    @@keyframes slideOutRight { from { opacity:1; transform:translateX(0); }   to { opacity:0; transform:translateX(60px); } }
+</style>
+
+<script>
+    // ── Logo Preview ──
+    function previewLogo(input) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const img = document.getElementById('logoPreviewImg');
+            const placeholder = document.getElementById('logoPlaceholder');
+            img.src = e.target.result;
+            img.style.display = 'block';
+            if (placeholder) placeholder.style.display = 'none';
+
+            const removeBtn = document.getElementById('removeLogoBtn');
+            if (removeBtn) removeBtn.style.display = '';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // ── Remove Logo ──
+    function removeLogo(id) {
+        if (!id || id == 0) {
+            // Just clear the preview (record not saved yet)
+            clearLogoPreview();
+            return;
+        }
+
+        fetch('@Url.Action("RemoveLogo", "Settings")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'id=' + id
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.status) {
+                clearLogoPreview();
+                showToast(data.message, 'success');
+            } else {
+                showToast(data.message, 'error');
+            }
+        })
+        .catch(() => showToast('Could not remove logo', 'error'));
+    }
+
+    function clearLogoPreview() {
+        const img = document.getElementById('logoPreviewImg');
+        img.src = '';
+        img.style.display = 'none';
+
+        let ph = document.getElementById('logoPlaceholder');
+        if (!ph) {
+            ph = document.createElement('div');
+            ph.id = 'logoPlaceholder';
+            ph.className = 'logo-placeholder';
+            ph.innerHTML = `<svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-4h6v4"/></svg><span>No Logo</span>`;
+            document.querySelector('.logo-preview-wrap').prepend(ph);
+        } else {
+            ph.style.display = 'flex';
+        }
+
+        const removeBtn = document.getElementById('removeLogoBtn');
+        if (removeBtn) removeBtn.style.display = 'none';
+
+        // Clear file input
+        document.getElementById('LogoFile').value = '';
+    }
+
+    // ── Cascading City Dropdown ──
+    function loadCities(selectedCityId) {
+        const stateId = document.getElementById('stateId').value;
+        const citySelect = document.getElementById('cityId');
+        citySelect.innerHTML = '<option value="">Select City</option>';
+
+        if (!stateId) return;
+
+        fetch('@Url.Action("GetCitiesByState", "Settings")?stateId=' + stateId)
+            .then(r => r.json())
+            .then(cities => {
+                cities.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id;
+                    opt.textContent = c.cityName;
+                    if (selectedCityId && c.id == selectedCityId) opt.selected = true;
+                    citySelect.appendChild(opt);
+                });
+            });
+    }
+
+    // Load cities on page load if state already selected
+    (function () {
+        const stateId = document.getElementById('stateId').value;
+        const cityId  = @(company.CityId.HasValue ? company.CityId.Value.ToString() : "0");
+        if (stateId) loadCities(cityId);
+    })();
+
+    // ── Submit Form ──
+    function submitCompanyForm() {
+        const form  = document.getElementById('companyForm');
+        const fname = document.getElementById('companyName').value.trim();
+        const owner = document.getElementById('ownerName').value.trim();
+
+        if (!fname) { showToast('Company Name is required!', 'error'); return; }
+        if (!owner) { showToast('Owner Name is required!',  'error'); return; }
+
+        const formData = new FormData(form);
+
+        // Attach the logo file if selected
+        const logoFile = document.getElementById('LogoFile');
+        if (logoFile.files.length > 0) {
+            formData.set('LogoFile', logoFile.files[0]);
+        }
+
+        fetch('@Url.Action("SaveCompany", "Settings")', {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.status) {
+                showToast(data.message, 'success');
+                // Update company ID for future saves
+                if (data.data) document.getElementById('companyId').value = data.data;
+                setTimeout(() => location.reload(), 1200);
+            } else {
+                showToast(data.message, 'error');
+            }
+        })
+        .catch(() => showToast('Something went wrong!', 'error'));
+    }
+
+    // ── Reset Form ──
+    function resetForm() {
+        location.reload();
+    }
+
+    // ── Toast ──
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+
+        const iconPath = type === 'success'
+            ? '<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>'
+            : '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+
+        toast.innerHTML = `
+            <svg class="toast-icon" viewBox="0 0 24 24" style="stroke:var(--${type === 'success' ? 'success' : 'danger'});fill:none;stroke-width:2;">
+                ${iconPath}
+            </svg>
+            <span class="toast-message">${message}</span>
+            <span class="toast-close" onclick="this.parentElement.remove()">
+                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </span>`;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.animation = 'slideOutRight 0.3s ease forwards';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+</script>
+}

@@ -1,0 +1,873 @@
+@model Real_Estate.Models.OutstandingPaymentPageViewModel
+@{
+    ViewData["Title"] = "Outstanding Payments";
+}
+
+@functions {
+    string FormatPrice(decimal price)
+    {
+        if (price >= 10000000) return (price / 10000000m).ToString("0.##") + " Cr";
+        if (price >= 100000) return (price / 100000m).ToString("0.##") + " L";
+        return price.ToString("N0");
+    }
+}
+
+<!-- ─── Page Header ─── -->
+<div class="page-header">
+    <div>
+        <h1>Outstanding Payments</h1>
+        <div class="breadcrumb">
+            <a href="@Url.Action("Index", "Home")">Dashboard</a>
+            <span class="sep">/</span>
+            <a href="@Url.Action("Index", "Sale")">Sales Analytics</a>
+            <span class="sep">/</span>
+            <span>Outstanding Payments</span>
+        </div>
+    </div>
+</div>
+
+<!-- ─── Stats ─── -->
+@{
+    var totalOrders = Model.Orders.Count;
+    var totalOutstanding = Model.Orders.Sum(o => o.FinalPrice - o.TotalPaidAmount);
+    var totalBanakhatItems = Model.BanakhatSchedule.Count;
+    var overdueBanakhat = Model.BanakhatSchedule.Count(b => b.DueDate.HasValue && b.DueDate.Value < DateTime.Today && b.IsPaid == 0);
+    var pendingOrders = Model.Orders.Count(o => o.FinalPrice > o.TotalPaidAmount);
+
+    var now = DateTime.Today;
+    int diff = (7 + (now.DayOfWeek - DayOfWeek.Monday)) % 7;
+    var startOfWeek = now.AddDays(-1 * diff).Date;
+    var endOfWeek = startOfWeek.AddDays(7).Date;
+
+    var allOutstandingCount = pendingOrders;
+    var banakhatScheduleCount = totalBanakhatItems;
+    var thisMonthCount = Model.BanakhatSchedule.Count(b => b.DueDate.HasValue && b.DueDate.Value.Year == now.Year && b.DueDate.Value.Month == now.Month && b.IsPaid == 0);
+    var thisWeekCount = Model.BanakhatSchedule.Count(b => b.DueDate.HasValue && b.DueDate.Value >= startOfWeek && b.DueDate.Value < endOfWeek && b.IsPaid == 0);
+    var overdueCount = overdueBanakhat;
+    var overdueWeekCount = Model.BanakhatSchedule.Count(b => b.DueDate.HasValue && b.DueDate.Value < DateTime.Today && (DateTime.Today - b.DueDate.Value).Days <= 7 && b.IsPaid == 0);
+    var overdueMonthCount = Model.BanakhatSchedule.Count(b => b.DueDate.HasValue && b.DueDate.Value < DateTime.Today && (DateTime.Today - b.DueDate.Value).Days <= 30 && b.IsPaid == 0);
+    var allOverdueCount = overdueBanakhat;
+}
+
+<div class="stats-grid stats-grid-4">
+    <div class="stat-card animate-in" style="--delay: 0.1s" onclick="switchTab('all')">
+        <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 14l2 2 4-4"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Total Orders</h3>
+            <div class="stat-value">@totalOrders</div>
+        </div>
+        <div class="stat-indicator"></div>
+    </div>
+    <div class="stat-card animate-in" style="--delay: 0.2s" onclick="switchTab('all')">
+        <div class="stat-icon danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Pending Orders</h3>
+            <div class="stat-value">@pendingOrders</div>
+        </div>
+        <div class="stat-indicator"></div>
+    </div>
+    <div class="stat-card animate-in" style="--delay: 0.3s" onclick="switchTab('all')">
+        <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Total Outstanding</h3>
+            <div class="stat-value">₹@FormatPrice(totalOutstanding)</div>
+        </div>
+        <div class="stat-indicator"></div>
+    </div>
+    <div class="stat-card animate-in" style="--delay: 0.4s" onclick="switchTab('schedule')">
+        <div class="stat-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Banakhat Schedule</h3>
+            <div class="stat-value">@totalBanakhatItems</div>
+        </div>
+        <div class="stat-indicator"></div>
+    </div>
+</div>
+
+<!-- ─── Tab & Search Bar ─── -->
+<div class="filters-bar" style="flex-wrap: wrap; gap: 12px; align-items: center;">
+    <div class="tab-group">
+        <button class="tab-btn active" id="tabAll" onclick="switchTab('all')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            All Outstanding <span class="chip-count">@allOutstandingCount</span>
+        </button>
+        <button class="tab-btn" id="tabSchedule" onclick="switchTab('schedule')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Banakhat Schedule <span class="chip-count">@banakhatScheduleCount</span>
+        </button>
+        <button class="tab-btn" id="tabThisMonth" onclick="switchTab('thisMonth')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            This Month <span class="chip-count">@thisMonthCount</span>
+        </button>
+        <button class="tab-btn" id="tabThisWeek" onclick="switchTab('thisWeek')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            This Week <span class="chip-count">@thisWeekCount</span>
+        </button>
+        <button class="tab-btn" id="tabOverdue" onclick="switchTab('overdue')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Overdue <span class="chip-count">@overdueCount</span>
+        </button>
+        <button class="tab-btn" id="tabOverdueWeek" onclick="switchTab('overdueWeek')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Overdue Week <span class="chip-count">@overdueWeekCount</span>
+        </button>
+        <button class="tab-btn" id="tabOverdueMonth" onclick="switchTab('overdueMonth')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            Overdue Month <span class="chip-count">@overdueMonthCount</span>
+        </button>
+        <button class="tab-btn" id="tabAllOverdue" onclick="switchTab('allOverdue')">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            All Overdue <span class="chip-count">@allOverdueCount</span>
+        </button>
+    </div>
+    <div style="margin-left: auto; display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-primary" onclick="openAddBanakhatPaymentModal()">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="15" x2="12" y2="21"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+            Add Schedule
+        </button>
+        <div class="filter-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Search by customer, house, project..." onkeyup="applyFilter()" />
+        </div>
+    </div>
+</div>
+
+<!-- ─── All Outstanding Table ─── -->
+<div class="card" id="allPanel">
+    <div class="table-container notranslate" translate="no">
+        <table class="data-table" id="allTable">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Customer</th>
+                    <th>Property / Unit</th>
+                    <th>Booking Date</th>
+                    <th>Final Price</th>
+                    <th>Paid Amount</th>
+                    <th>Pending Amount</th>
+                    <th>Progress</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Orders.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9" style="text-align:center;padding:48px;">
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                <h3>No Orders Found</h3>
+                                <p>No booking orders available for this project.</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @for (int i = 0; i < Model.Orders.Count; i++)
+                    {
+                        var order = Model.Orders[i];
+                        var pending = order.FinalPrice - order.TotalPaidAmount;
+                        var paidPercent = order.FinalPrice > 0 ? (order.TotalPaidAmount * 100 / order.FinalPrice) : 0;
+                        var clr = new[] { "bg-1", "bg-2", "bg-3", "bg-4", "bg-5", "bg-6" }[i % 6];
+                        var initials = string.Concat(order.LeadName.Split(' ').Where(w => w.Length > 0).Select(w => w[0])).ToUpper();
+                        if (initials.Length > 2) initials = initials[..2];
+
+                        var bookingMonth = order.BookingDate?.ToString("yyyy-MM") ?? "";
+                        var bookingWeek = order.BookingDate.HasValue ? (order.BookingDate.Value.DayOfYear / 7 + 1).ToString() : "";
+                        var bookingYearWeek = order.BookingDate.HasValue ? order.BookingDate.Value.Year + "-W" + bookingWeek : "";
+                        var currentMonth = DateTime.Now.ToString("yyyy-MM");
+                        var currentYearWeek = DateTime.Now.Year + "-W" + (DateTime.Now.DayOfYear / 7 + 1);
+                        var hasPending = pending > 0;
+
+                        <tr class="animate-in" style="--delay: @(0.1 + (i * 0.05))s"
+                            data-search="@((order.LeadName + " " + order.LeadMobile + " " + order.HouseNumber + " " + order.ProjectName).ToLower())"
+                            data-booking-month="@bookingMonth"
+                            data-booking-year-week="@bookingYearWeek"
+                            data-current-month="@currentMonth"
+                            data-current-year-week="@currentYearWeek"
+                            data-has-pending="@(hasPending ? "1" : "0")">
+                            <td><span class="text-muted">@order.Id</span></td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar @clr">@initials</div>
+                                    <div class="user-info">
+                                        <div class="name">@order.LeadName</div>
+                                        <div class="lead-mobile">
+                                            <svg class="lead-mobile-icon" viewBox="0 0 24 24" width="12" height="12"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                            @order.LeadMobile
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-600">@order.HouseNumber</div>
+                                <div class="text-muted text-xs">@order.ProjectName</div>
+                            </td>
+                            <td>
+                                <div class="text-sm">@(order.BookingDate?.ToString("dd MMM yyyy") ?? "—")</div>
+                            </td>
+                            <td>
+                                <div style="display:inline-block; background:rgba(79,125,243,0.1); color:var(--primary); padding:4px 10px; border-radius:6px; font-weight:700; letter-spacing:0.5px;">₹@FormatPrice(order.FinalPrice)</div>
+                            </td>
+                            <td>
+                                <div style="display:inline-block; background:rgba(34,197,94,0.1); color:var(--success); padding:4px 10px; border-radius:6px; font-weight:700; letter-spacing:0.5px;">₹@FormatPrice(order.TotalPaidAmount)</div>
+                            </td>
+                            <td>
+                                @if (pending > 0)
+                                {
+                                    <div style="display:inline-block; background:rgba(239,68,68,0.1); color:var(--danger); padding:4px 10px; border-radius:6px; font-weight:700; letter-spacing:0.5px;">₹@FormatPrice(pending)</div>
+                                }
+                                else
+                                {
+                                    <div style="display:inline-block; background:rgba(34,197,94,0.1); color:var(--success); padding:4px 10px; border-radius:6px; font-weight:700; letter-spacing:0.5px; display:flex; align-items:center; gap:4px; width:fit-content;">
+                                        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3;"><polyline points="20 6 9 17 4 12"/></svg>
+                                        Paid
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <div class="circular-progress">
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg"
+                                              d="M18 2.0845
+                                                 a 15.9155 15.9155 0 0 1 0 31.831
+                                                 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle"
+                                              stroke-dasharray="@paidPercent.ToString("0"), 100"
+                                              d="M18 2.0845
+                                                 a 15.9155 15.9155 0 0 1 0 31.831
+                                                 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <text x="18" y="18.5" class="percentage">@paidPercent.ToString("0")%</text>
+                                    </svg>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn btn-sm btn-primary" onclick="openPaymentModal(@order.Id, '@order.LeadName.Replace("'", "\\'")', 0)">
+                                        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                                        Add Payment
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ─── Banakhat Schedule Table ─── -->
+<div class="card" id="schedulePanel" style="display:none;">
+    <div class="table-container notranslate" translate="no">
+        <table class="data-table" id="scheduleTable">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Customer</th>
+                    <th>Property / Unit</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Due Days</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.BanakhatSchedule.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9" style="text-align:center;padding:48px;">
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <h3>No Banakhat Schedule Found</h3>
+                                <p>No payment schedules have been created yet.</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @for (int i = 0; i < Model.BanakhatSchedule.Count; i++)
+                    {
+                        var item = Model.BanakhatSchedule[i];
+                        var isOverdue = item.DueDate.HasValue && item.DueDate.Value < DateTime.Today && item.IsPaid == 0;
+                        var overdueDays = isOverdue ? (DateTime.Today - item.DueDate.Value).Days : 0;
+                        var clr = new[] { "bg-1", "bg-2", "bg-3", "bg-4", "bg-5", "bg-6" }[i % 6];
+                        var initials = string.Concat((item.LeadName ?? "").Split(' ').Where(w => w.Length > 0).Select(w => w[0])).ToUpper();
+                        if (initials.Length > 2) initials = initials[..2];
+                        if (string.IsNullOrEmpty(initials)) initials = "—";
+                        var dueDateStr = item.DueDate?.ToString("yyyy-MM-dd") ?? "";
+                        var dueMonth = item.DueDate?.ToString("yyyy-MM") ?? "";
+                        var dueWeek = item.DueDate.HasValue ? (item.DueDate.Value.DayOfYear / 7 + 1).ToString() : "";
+                        var dueYearWeek = item.DueDate.HasValue ? item.DueDate.Value.Year + "-W" + dueWeek : "";
+
+                        <tr class="animate-in" style="--delay: @(0.1 + (i * 0.05))s"
+                            data-search="@(((item.LeadName + " " + item.LeadMobile + " " + item.HouseNumber + " " + item.ProjectName + " " + item.Description) ?? "").ToLower())"
+                            data-due-date="@dueDateStr"
+                            data-due-month="@dueMonth"
+                            data-due-year-week="@dueYearWeek"
+                            data-is-paid="@item.IsPaid"
+                            data-is-overdue="@(isOverdue ? "1" : "0")"
+                            data-overdue-days="@overdueDays">
+                            <td><span class="text-muted">@item.Id</span></td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar @clr">@initials</div>
+                                    <div class="user-info">
+                                        <div class="name">@item.LeadName</div>
+                                        <div class="lead-mobile">
+                                            <svg class="lead-mobile-icon" viewBox="0 0 24 24" width="12" height="12"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                            @item.LeadMobile
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-600">@item.HouseNumber</div>
+                                <div class="text-muted text-xs">@item.ProjectName</div>
+                            </td>
+                            <td>
+                                <span class="text-sm">@(item.Description ?? "—")</span>
+                            </td>
+                            <td>
+                                <div style="display:inline-block; background:rgba(79,125,243,0.1); color:var(--primary); padding:4px 10px; border-radius:6px; font-weight:700; letter-spacing:0.5px;">₹@FormatPrice(item.Amount)</div>
+                            </td>
+                            <td>
+                                @{
+                                    string dynamicDaysText = "—";
+                                    string dynamicDaysClass = "badge-info";
+                                    
+                                    if (item.IsPaid == 1) 
+                                    {
+                                        dynamicDaysText = "Cleared";
+                                        dynamicDaysClass = "badge-success";
+                                    }
+                                    else if (item.DueDate.HasValue)
+                                    {
+                                        int daysDiff = (item.DueDate.Value.Date - DateTime.Today).Days;
+                                        if (daysDiff > 0) 
+                                        {
+                                            dynamicDaysText = $"{daysDiff} days";
+                                            dynamicDaysClass = "badge-info";
+                                        }
+                                        else if (daysDiff == 0)
+                                        {
+                                            dynamicDaysText = "Today";
+                                            dynamicDaysClass = "badge-warning";
+                                        }
+                                        else 
+                                        {
+                                            dynamicDaysText = $"Overdue {Math.Abs(daysDiff)} days";
+                                            dynamicDaysClass = "badge-danger";
+                                        }
+                                    }
+                                }
+                                <span class="badge @dynamicDaysClass" style="font-size: 0.75rem; padding: 5px 10px;">@dynamicDaysText</span>
+                            </td>
+                            <td>
+                                <div class="text-sm @(isOverdue ? "text-danger fw-700" : "")">
+                                    @(item.DueDate?.ToString("dd MMM yyyy") ?? "—")
+                                    @if (isOverdue)
+                                    {
+                                        <span style="font-size:10px; display:block; margin-top:2px;">Overdue</span>
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.IsPaid == 1)
+                                {
+                                    <span class="badge badge-success" style="display:flex;align-items:center;gap:4px;width:fit-content;">
+                                        <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;"><polyline points="20 6 9 17 4 12"/></svg>
+                                        Paid
+                                    </span>
+                                    @if (item.PaidDate.HasValue)
+                                    {
+                                        <div class="text-xs text-muted" style="margin-top:2px;">@item.PaidDate.Value.ToString("dd MMM yyyy")</div>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="badge @(isOverdue ? "badge-danger" : "badge-warning")" style="width:fit-content;">
+                                        @(isOverdue ? "Overdue" : item.StatusName ?? "Pending")
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <div class="action-btns">
+                                    @if (item.IsPaid == 1)
+                                    {
+                                        @if (item.PaymentMasterId.HasValue)
+                                        {
+                                            <a href="@Url.Action("PaymentReceipt", "Order", new { paymentId = item.PaymentMasterId.Value })" target="_blank" class="btn btn-sm btn-success" style="display:inline-flex;align-items:center;gap:4px;">
+                                                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                                Receipt
+                                            </a>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-sm btn-primary" onclick="openPaymentModal(@item.BookingId, '@(item.LeadName?.Replace("'", "\\'") ?? "")', @item.Id, @item.Amount)">
+                                            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:4px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                                            Add Payment
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ─── Add Payment Modal ─── -->
+<div class="modal-overlay" id="paymentModal">
+    <div class="modal" style="max-width:500px;">
+        <div class="modal-header">
+            <h2>Add Payment — <span id="paymentCustomerName" class="text-primary"></span></h2>
+            <button class="modal-close" onclick="closePaymentModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="paymentForm" onsubmit="submitPayment(event)">
+            <div class="modal-body">
+                <input type="hidden" name="BookingId" id="payBookingId" />
+                <input type="hidden" name="BanakhatPaymentId" id="payBanakhatPaymentId" />
+                
+                <div class="form-group">
+                    <label class="form-label">Amount Paid</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input type="number" step="0.01" class="form-control" name="Amount" placeholder="0.00" required />
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Payment Mode</label>
+                    <select class="form-control" name="PaymentModeId" id="payModeId" required onchange="togglePaymentFields()">
+                        <option value="">Select Mode</option>
+                        @foreach (var pm in Model.PaymentModes)
+                        {
+                            <option value="@pm.Id">@pm.ModeName</option>
+                        }
+                    </select>
+                </div>
+
+                <div id="bankFields" style="display:none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Bank Name</label>
+                            <input type="text" class="form-control" name="BankName" placeholder="e.g. HDFC" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cheque/Ref Number</label>
+                            <input type="text" class="form-control" name="ChequeNumber" />
+                        </div>
+                    </div>
+                </div>
+
+                <div id="upiFields" style="display:none;">
+                    <div class="form-group">
+                        <label class="form-label">UPI ID / Transaction ID</label>
+                        <input type="text" class="form-control" name="UpiId" placeholder="e.g. user@@upi" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Remark</label>
+                    <textarea class="form-control" name="Remark" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closePaymentModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Payment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ─── Add Banakhat Payment Schedule Modal ─── -->
+<div class="modal-overlay" id="addBanakhatPaymentModal">
+    <div class="modal" style="max-width:500px;">
+        <div class="modal-header">
+            <h2>Add Banakhat Payment Schedule</h2>
+            <button class="modal-close" onclick="closeAddBanakhatPaymentModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="addBanakhatPaymentForm" onsubmit="submitAddBanakhatPayment(event)">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Booking / Customer</label>
+                    <select class="form-control" name="bookingId" id="bpBookingId" required>
+                        <option value="">Select Booking</option>
+                        @foreach (var order in Model.Orders)
+                        {
+                            <option value="@order.Id">@order.LeadName — @order.HouseNumber</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Amount</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input type="number" step="0.01" class="form-control" name="amount" placeholder="0.00" required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control" name="dueDate" id="bpDueDate" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Due Days</label>
+                        <input type="number" class="form-control" name="dueDays" id="bpDueDays" placeholder="e.g. 30" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="2" placeholder="e.g. Second installment"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeAddBanakhatPaymentModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Schedule</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+@section Styles {
+    <style>
+        .tab-group {
+            display: flex;
+            gap: 4px;
+            background: rgba(128, 128, 128, 0.06);
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+        }
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(128, 128, 128, 0.1);
+        }
+        .tab-btn.active {
+            background: rgba(79, 125, 243, 0.18);
+            color: var(--primary);
+            box-shadow: 0 2px 8px -2px rgba(79,125,243,0.25), 0 1px 2px rgba(0,0,0,0.05);
+            border-color: rgba(79, 125, 243, 0.35);
+            transform: translateY(-1px);
+        }
+        .chip-count {
+            background: rgba(128, 128, 128, 0.18);
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            margin-left: 6px;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active .chip-count {
+            background: rgba(79, 125, 243, 0.25);
+            color: var(--primary);
+        }
+
+        /* ── Modern Stat Cards ── */
+        .stat-card {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .stat-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+        .stat-card.active {
+            border-color: var(--primary);
+            background: linear-gradient(to bottom right, var(--primary-lighter), var(--bg-surface));
+            box-shadow: 0 10px 25px -5px rgba(79, 125, 243, 0.2);
+        }
+        .stat-card .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        .stat-card:hover .stat-icon {
+            transform: rotate(-5deg) scale(1.1);
+        }
+        .stat-card h3 {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+        .stat-card .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .stat-card .stat-icon.danger { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+        .stat-card .stat-icon.teal { background: rgba(20, 184, 166, 0.12); color: #14b8a6; }
+        .stat-card .stat-icon.orange { background: rgba(249, 115, 22, 0.12); color: #f97316; }
+        .stat-card .stat-icon.blue { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+        .stat-card .stat-indicator {
+            position: absolute;
+            right: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 4px;
+            border-radius: 4px 0 0 4px;
+            background: var(--primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .stat-card:hover .stat-indicator {
+            opacity: 0.6;
+        }
+        .stat-card.active .stat-indicator {
+            opacity: 1;
+        }
+        .stats-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        @@media (max-width: 1200px) {
+            .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @@media (max-width: 640px) {
+            .stats-grid-4 { grid-template-columns: 1fr; }
+        }
+
+        /* Circular Progress Bar */
+        .circular-progress {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+        }
+        .circular-chart {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .circle-bg {
+            fill: none;
+            stroke: rgba(128, 128, 128, 0.15);
+            stroke-width: 3.8;
+        }
+        .circle {
+            fill: none;
+            stroke: var(--success);
+            stroke-width: 3.8;
+            stroke-linecap: round;
+            transition: stroke-dasharray 0.3s ease;
+        }
+        .percentage {
+            fill: var(--text-primary);
+            font-family: inherit;
+            font-size: 9px;
+            font-weight: 700;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        let currentTab = 'all';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabs = ['all','schedule','thisMonth','thisWeek','overdue','overdueWeek','overdueMonth','allOverdue'];
+            tabs.forEach(t => document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', tab === t));
+
+            // Show/hide panels
+            const orderTabs = ['all'];
+            const scheduleTabs = ['schedule', 'thisMonth', 'thisWeek', 'overdue', 'overdueWeek', 'overdueMonth', 'allOverdue'];
+            document.getElementById('allPanel').style.display = orderTabs.includes(tab) ? '' : 'none';
+            document.getElementById('schedulePanel').style.display = scheduleTabs.includes(tab) ? '' : 'none';
+            applyFilter();
+        }
+
+        function applyFilter() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const currentMonth = '@DateTime.Now.ToString("yyyy-MM")';
+            const currentYearWeek = '@(DateTime.Now.Year + "-W" + (DateTime.Now.DayOfYear / 7 + 1))';
+
+            if (currentTab === 'all') {
+                const rows = document.querySelectorAll('#allTable tbody tr');
+                rows.forEach(row => {
+                    const searchAttr = (row.getAttribute('data-search') || '').toLowerCase();
+                    const matchSearch = searchAttr.includes(search);
+                    let matchTab = row.getAttribute('data-has-pending') === '1';
+                    row.style.display = (matchSearch && matchTab) ? '' : 'none';
+                });
+            } else {
+                const rows = document.querySelectorAll('#scheduleTable tbody tr');
+                rows.forEach(row => {
+                    const searchAttr = (row.getAttribute('data-search') || '').toLowerCase();
+                    const matchSearch = searchAttr.includes(search);
+                    let matchTab = true;
+                    if (currentTab === 'thisMonth') {
+                        matchTab = row.getAttribute('data-due-month') === currentMonth && row.getAttribute('data-is-paid') === '0';
+                    } else if (currentTab === 'thisWeek') {
+                        matchTab = row.getAttribute('data-due-year-week') === currentYearWeek && row.getAttribute('data-is-paid') === '0';
+                    } else if (currentTab === 'overdue') {
+                        matchTab = row.getAttribute('data-is-overdue') === '1';
+                    } else if (currentTab === 'overdueWeek') {
+                        matchTab = row.getAttribute('data-is-overdue') === '1' && parseInt(row.getAttribute('data-overdue-days') || 0) <= 7;
+                    } else if (currentTab === 'overdueMonth') {
+                        matchTab = row.getAttribute('data-is-overdue') === '1' && parseInt(row.getAttribute('data-overdue-days') || 0) <= 30;
+                    } else if (currentTab === 'allOverdue') {
+                        matchTab = row.getAttribute('data-is-overdue') === '1';
+                    }
+                    row.style.display = (matchSearch && matchTab) ? '' : 'none';
+                });
+            }
+        }
+
+        // Initialize filter on load
+        document.addEventListener('DOMContentLoaded', function() {
+            applyFilter();
+        });
+
+        // --- Payment Logic ---
+        function openPaymentModal(id, name, banakhatPaymentId = 0, amount = 0) {
+            document.getElementById('payBookingId').value = id;
+            document.getElementById('payBanakhatPaymentId').value = banakhatPaymentId;
+            document.getElementById('paymentCustomerName').textContent = name;
+            document.getElementById('paymentForm').reset();
+            document.getElementById('payBookingId').value = id;
+            document.getElementById('payBanakhatPaymentId').value = banakhatPaymentId;
+            document.getElementById('bankFields').style.display = 'none';
+            document.getElementById('upiFields').style.display = 'none';
+            const amountInput = document.querySelector('#paymentForm input[name="Amount"]');
+            if (amountInput && amount > 0) {
+                amountInput.value = amount;
+            }
+            document.getElementById('paymentModal').classList.add('show');
+        }
+
+        function closePaymentModal() { document.getElementById('paymentModal').classList.remove('show'); }
+
+        function togglePaymentFields() {
+            const mode = document.getElementById('payModeId').selectedOptions[0]?.text?.toLowerCase() || '';
+            document.getElementById('bankFields').style.display = (mode.includes('cheque') || mode.includes('bank') || mode.includes('neft') || mode.includes('rtgs')) ? 'block' : 'none';
+            document.getElementById('upiFields').style.display = (mode.includes('upi') || mode.includes('online')) ? 'block' : 'none';
+        }
+
+        function submitPayment(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            fetch('@Url.Action("AddPayment", "Order")', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status) {
+                        showToast(data.message);
+                        closePaymentModal();
+                        setTimeout(() => location.reload(), 800);
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                });
+        }
+
+        // --- Add Banakhat Payment Schedule Logic ---
+        function openAddBanakhatPaymentModal() {
+            document.getElementById('addBanakhatPaymentForm').reset();
+            document.getElementById('addBanakhatPaymentModal').classList.add('show');
+        }
+
+        function closeAddBanakhatPaymentModal() {
+            document.getElementById('addBanakhatPaymentModal').classList.remove('show');
+        }
+
+        function submitAddBanakhatPayment(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            fetch('@Url.Action("AddBanakhatPayment", "Order")', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status) {
+                        showToast(data.message);
+                        closeAddBanakhatPaymentModal();
+                        setTimeout(() => location.reload(), 800);
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                });
+        }
+
+        // Auto-calculate DueDays when DueDate changes
+        document.getElementById('bpDueDate').addEventListener('change', function() {
+            const dueDateVal = this.value;
+            if (dueDateVal) {
+                const dueDate = new Date(dueDateVal);
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                dueDate.setHours(0,0,0,0);
+                const diffTime = dueDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('bpDueDays').value = diffDays;
+            }
+        });
+
+        // --- Toast ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+}

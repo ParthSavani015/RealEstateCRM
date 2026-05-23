@@ -1,0 +1,603 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Project\\Real_Estate\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\todo\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\todo\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\controllers\\todocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:controllers\\todocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clstodo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clstodo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\models\\viewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:models\\viewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\wwwroot\\css\\header.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:wwwroot\\css\\header.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clslead.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clslead.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\shared\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\shared\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\sale\\outstandingpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\sale\\outstandingpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\order\\bookingorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\order\\bookingorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clssettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clssettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\settings\\accesscontrol.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\settings\\accesscontrol.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clsdastavej.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clsdastavej.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\order\\banakhatpdf.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\order\\banakhatpdf.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clsbanakhat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clsbanakhat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clsemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clsemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\controllers\\leadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:controllers\\leadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\email\\templates.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\email\\templates.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\email\\settings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\email\\settings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\email\\logs.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\email\\logs.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\email\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\email\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\controllers\\emailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:controllers\\emailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\order\\paymentreceipt.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\order\\paymentreceipt.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clspayment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clspayment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\lead\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\lead\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\property\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\property\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\lead\\followups.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\lead\\followups.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clshouse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clshouse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clscompany.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clscompany.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\views\\settings\\companyprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:views\\settings\\companyprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\classes\\clsuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:classes\\clsuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|e:\\project\\real_estate\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E91770C-896C-4765-8C28-B9A61AFB6E54}|Real_Estate.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 256,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Todo\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Todo\\Index.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Todo\\Index.cshtml",
+              "RelativeToolTip": "Views\\Todo\\Index.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADkAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T16:53:52.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TodoController.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Controllers\\TodoController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TodoController.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Controllers\\TodoController.cs",
+              "RelativeToolTip": "Controllers\\TodoController.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAUwBoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T16:53:48.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClsTodo.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsTodo.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsTodo.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsTodo.cs",
+              "RelativeToolTip": "Classes\\ClsTodo.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAgwLMAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T16:52:00.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Header.css",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\wwwroot\\css\\Header.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\Header.css",
+              "ToolTip": "E:\\Project\\Real_Estate\\wwwroot\\css\\Header.css",
+              "RelativeToolTip": "wwwroot\\css\\Header.css",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADgAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-11T16:06:58.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_Sidebar.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Shared\\_Sidebar.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Sidebar.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Shared\\_Sidebar.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Sidebar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-10T07:13:12.467Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ClsSettings.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsSettings.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsSettings.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsSettings.cs",
+              "RelativeToolTip": "Classes\\ClsSettings.cs",
+              "ViewState": "AgIAADwBAAAAAAAAAAAkwFQBAABeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T18:29:33.243Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAHUAAAAAAAAAAAArwIoAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T18:16:04.23Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AccessControl.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Settings\\AccessControl.cshtml",
+              "RelativeDocumentMoniker": "Views\\Settings\\AccessControl.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Settings\\AccessControl.cshtml",
+              "RelativeToolTip": "Views\\Settings\\AccessControl.cshtml",
+              "ViewState": "AgIAAJYCAAAAAAAAAAAkwK4CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T17:30:17.816Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BookingOrders.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Order\\BookingOrders.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\BookingOrders.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Order\\BookingOrders.cshtml",
+              "RelativeToolTip": "Views\\Order\\BookingOrders.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAArwBsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-06T16:55:56.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ClsDastavej.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsDastavej.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsDastavej.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsDastavej.cs",
+              "RelativeToolTip": "Classes\\ClsDastavej.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAgwIsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T18:06:15.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ClsBanakhat.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsBanakhat.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsBanakhat.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsBanakhat.cs",
+              "RelativeToolTip": "Classes\\ClsBanakhat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-03T14:54:08.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ViewModels.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Models\\ViewModels.cs",
+              "RelativeDocumentMoniker": "Models\\ViewModels.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Models\\ViewModels.cs",
+              "RelativeToolTip": "Models\\ViewModels.cs",
+              "ViewState": "AgIAAFwDAAAAAAAAAAA8wGYDAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-25T14:42:33.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Header.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Shared\\_Header.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Header.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Shared\\_Header.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Header.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T16:01:53.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ClsLead.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsLead.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsLead.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsLead.cs",
+              "RelativeToolTip": "Classes\\ClsLead.cs",
+              "ViewState": "AgIAAJUBAAAAAAAAAAAkwK4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-23T14:24:01.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "OutstandingPayment.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Sale\\OutstandingPayment.cshtml",
+              "RelativeDocumentMoniker": "Views\\Sale\\OutstandingPayment.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Sale\\OutstandingPayment.cshtml",
+              "RelativeToolTip": "Views\\Sale\\OutstandingPayment.cshtml",
+              "ViewState": "AgIAAN4AAAAAAAAAAAArwPEAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-08T17:32:12.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "Controllers\\OrderController.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "Controllers\\OrderController.cs",
+              "ViewState": "AgIAAE8BAAAAAAAAAAA0wGQBAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-02T07:26:58.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Logs.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Email\\Logs.cshtml",
+              "RelativeDocumentMoniker": "Views\\Email\\Logs.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Email\\Logs.cshtml",
+              "RelativeToolTip": "Views\\Email\\Logs.cshtml",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-02T05:57:13.645Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Templates.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Email\\Templates.cshtml",
+              "RelativeDocumentMoniker": "Views\\Email\\Templates.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Email\\Templates.cshtml",
+              "RelativeToolTip": "Views\\Email\\Templates.cshtml",
+              "ViewState": "AgIAAAUBAAAAAAAAAAAAAAsBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-02T05:57:12.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Settings.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Email\\Settings.cshtml",
+              "RelativeDocumentMoniker": "Views\\Email\\Settings.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Email\\Settings.cshtml",
+              "RelativeToolTip": "Views\\Email\\Settings.cshtml",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-02T05:57:10.717Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "BanakhatPdf.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Order\\BanakhatPdf.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\BanakhatPdf.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Order\\BanakhatPdf.cshtml",
+              "RelativeToolTip": "Views\\Order\\BanakhatPdf.cshtml",
+              "ViewState": "AgIAACIBAAAAAAAAAAAAADwBAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-03T15:25:56.57Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Email\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Email\\Index.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Email\\Index.cshtml",
+              "RelativeToolTip": "Views\\Email\\Index.cshtml",
+              "ViewState": "AgIAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-02T05:56:54.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "EmailController.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Controllers\\EmailController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EmailController.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Controllers\\EmailController.cs",
+              "RelativeToolTip": "Controllers\\EmailController.cs",
+              "ViewState": "AgIAALkAAAAAAAAAAAAgwMoAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-02T05:43:46.684Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ClsEmail.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsEmail.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsEmail.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsEmail.cs",
+              "RelativeToolTip": "Classes\\ClsEmail.cs",
+              "ViewState": "AgIAAKEBAAAAAAAAAAAnwL0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-02T05:43:01.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "PaymentReceipt.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Order\\PaymentReceipt.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\PaymentReceipt.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Order\\PaymentReceipt.cshtml",
+              "RelativeToolTip": "Views\\Order\\PaymentReceipt.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-28T15:16:52.136Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "LeadController.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Controllers\\LeadController.cs",
+              "RelativeDocumentMoniker": "Controllers\\LeadController.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Controllers\\LeadController.cs",
+              "RelativeToolTip": "Controllers\\LeadController.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAUwHgAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-25T16:52:19.807Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ClsPayment.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsPayment.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsPayment.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsPayment.cs",
+              "RelativeToolTip": "Classes\\ClsPayment.cs",
+              "ViewState": "AgIAAMcAAAAAAAAAAIAwwN4AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-26T17:45:51.024Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Property\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Property\\Index.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Property\\Index.cshtml",
+              "RelativeToolTip": "Views\\Property\\Index.cshtml",
+              "ViewState": "AgIAAG8BAAAAAAAAAAAwwIEBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-26T05:45:01.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Followups.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Lead\\Followups.cshtml",
+              "RelativeDocumentMoniker": "Views\\Lead\\Followups.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Lead\\Followups.cshtml",
+              "RelativeToolTip": "Views\\Lead\\Followups.cshtml",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAAAOIAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-25T17:36:28.747Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Lead\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Lead\\Index.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Lead\\Index.cshtml",
+              "RelativeToolTip": "Views\\Lead\\Index.cshtml",
+              "ViewState": "AgIAAAECAAAAAAAAAAAgwBcCAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-23T14:22:26.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ClsCompany.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsCompany.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsCompany.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsCompany.cs",
+              "RelativeToolTip": "Classes\\ClsCompany.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T17:58:52.147Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ClsHouse.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsHouse.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsHouse.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsHouse.cs",
+              "RelativeToolTip": "Classes\\ClsHouse.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA/wCsAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T17:58:50.304Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "CompanyProfile.cshtml",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Views\\Settings\\CompanyProfile.cshtml",
+              "RelativeDocumentMoniker": "Views\\Settings\\CompanyProfile.cshtml",
+              "ToolTip": "E:\\Project\\Real_Estate\\Views\\Settings\\CompanyProfile.cshtml",
+              "RelativeToolTip": "Views\\Settings\\CompanyProfile.cshtml",
+              "ViewState": "AgIAALUAAAAAAAAAAIAwwL0AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-19T12:41:12.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ClsUser.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Classes\\ClsUser.cs",
+              "RelativeDocumentMoniker": "Classes\\ClsUser.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Classes\\ClsUser.cs",
+              "RelativeToolTip": "Classes\\ClsUser.cs",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAowPIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-19T09:27:08.242Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "E:\\Project\\Real_Estate\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-19T09:03:28.167Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "E:\\Project\\Real_Estate\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
+              "ToolTip": "E:\\Project\\Real_Estate\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Controllers\\UserController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-19T08:29:52.094Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 144,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

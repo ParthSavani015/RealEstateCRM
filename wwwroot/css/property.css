@@ -1,0 +1,349 @@
+/* ================================================================
+   Property Page Styles
+   ================================================================ */
+
+/* ── Status Pills ── */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-available { background: var(--success-light); color: var(--success); }
+.status-hold      { background: var(--warning-light); color: var(--warning); }
+.status-sold      { background: var(--danger-light);  color: var(--danger); }
+.status-booked    { background: var(--primary-lighter); color: var(--primary); }
+.status-default   { background: var(--gray-100); color: var(--gray-600); }
+
+/* ── Property Avatar ── */
+.prop-avatar {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.8rem; color: white; flex-shrink: 0;
+}
+.prop-avatar.blue   { background: linear-gradient(135deg,#4F7DF3,#7B9EF7); }
+.prop-avatar.green  { background: linear-gradient(135deg,#22C55E,#4ADE80); }
+.prop-avatar.orange { background: linear-gradient(135deg,#F59E0B,#FCD34D); }
+.prop-avatar.purple { background: linear-gradient(135deg,#8B5CF6,#A78BFA); }
+.prop-avatar.teal   { background: linear-gradient(135deg,#14B8A6,#2DD4BF); }
+
+/* ── Price Values ── */
+.price-value {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+.price-value.sell {
+    color: var(--primary);
+}
+
+/* ── Empty State ── */
+.empty-state {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: var(--text-tertiary);
+}
+.empty-state svg {
+    width: 48px; height: 48px;
+    stroke: var(--text-tertiary); fill: none; stroke-width: 1.5;
+    opacity: 0.5;
+}
+.empty-state h3 {
+    margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--text-secondary);
+}
+.empty-state p {
+    margin: 0; font-size: 0.85rem;
+}
+
+/* ── Toast ── */
+.toast-container {
+    position: fixed; top: 24px; right: 24px;
+    z-index: 9999; display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-xl);
+    min-width: 300px;
+    animation: slideInRight 0.3s ease;
+}
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error   { border-left: 4px solid var(--danger); }
+.toast-icon    { width: 24px; height: 24px; flex-shrink: 0; }
+.toast-message { flex: 1; font-size: 0.9rem; font-weight: 500; }
+.toast-close   { cursor: pointer; color: var(--text-tertiary); transition: color var(--transition-fast); }
+.toast-close:hover { color: var(--text-primary); }
+
+@keyframes slideInRight  { from { opacity:0; transform:translateX(60px); } to { opacity:1; transform:translateX(0); } }
+@keyframes slideOutRight { from { opacity:1; transform:translateX(0); }   to { opacity:0; transform:translateX(60px); } }
+
+/* ── Interested Leads Modal Content ── */
+.interest-lead-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--bg-body);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+.interest-lead-item.best {
+    background: var(--success-light);
+    border-color: var(--success);
+}
+
+.interest-lead-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.interest-lead-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+}
+
+.interest-lead-badge {
+    background: var(--success);
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(16,185,129,0.3);
+}
+
+.interest-lead-budget-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.interest-lead-budget {
+    font-weight: 800;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.interest-lead-budget.best {
+    color: var(--success);
+}
+
+/* ── Spinner ── */
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ================================================================
+   Responsive - Laptop, Tablet & Mobile
+   ================================================================ */
+
+/* ── Tablet (max-width: 1024px) ── */
+@media (max-width: 1024px) {
+    .filters-bar .filter-select {
+        min-width: 140px;
+    }
+}
+
+/* ── Mobile (max-width: 768px) ── */
+@media (max-width: 768px) {
+    /* Modals */
+    #propertyModal .modal,
+    #deleteModal .modal,
+    #interestModal .modal {
+        max-width: calc(100vw - 32px) !important;
+        width: 100%;
+        margin: 16px;
+    }
+
+    #propertyModal .modal-body {
+        max-height: calc(100vh - 180px);
+        overflow-y: auto;
+    }
+
+    /* Form rows stack */
+    #propertyModal .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Interest modal adjustments */
+    .interest-lead-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .interest-lead-item > div:last-child {
+        text-align: left;
+        width: 100%;
+    }
+
+    /* Toast reposition */
+    .toast-container {
+        top: auto;
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+        align-items: stretch;
+    }
+
+    .toast {
+        min-width: auto;
+        max-width: none;
+    }
+
+    /* Table - Card View */
+    #propertiesTable thead {
+        display: none;
+    }
+
+    #propertiesTable tbody tr {
+        display: block;
+        margin-bottom: 16px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: 12px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    #propertiesTable tbody tr:hover {
+        background: var(--bg-surface);
+    }
+
+    #propertiesTable td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-light);
+        font-size: 0.9rem;
+    }
+
+    #propertiesTable td:last-child {
+        border-bottom: none;
+    }
+
+    #propertiesTable td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-right: 12px;
+        flex-shrink: 0;
+    }
+
+    /* Keep user-cell inline on mobile */
+    #propertiesTable td .user-cell {
+        justify-content: flex-end;
+        flex: 1;
+    }
+
+    /* Action buttons row */
+    #propertiesTable td .action-btns {
+        justify-content: flex-end;
+    }
+
+    /* Price values alignment */
+    #propertiesTable td .price-value {
+        text-align: right;
+    }
+
+    /* Pagination */
+    .pagination {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .pagination > div {
+        justify-content: center !important;
+    }
+}
+
+/* ── Small Mobile (max-width: 480px) ── */
+@media (max-width: 480px) {
+    .page-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .page-header .btn-primary svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .filters-bar .filter-search svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #propertiesTable tbody tr {
+        margin-bottom: 12px;
+        padding: 10px;
+    }
+
+    #propertiesTable td {
+        font-size: 0.85rem;
+        padding: 6px 0;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+
+    .interest-lead-name {
+        font-size: 0.95rem;
+    }
+
+    .interest-lead-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+}

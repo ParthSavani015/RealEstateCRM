@@ -1,0 +1,620 @@
+@model Real_Estate.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <!-- Total Properties -->
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Total Properties</h3>
+            <div class="stat-value" id="statTotalProperties">@Model.TotalProperties</div>
+            <span class="stat-change up">
+                <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                +8% this month
+            </span>
+        </div>
+    </div>
+
+    <!-- Available Units -->
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Available Units</h3>
+            <div class="stat-value" id="statAvailableUnits">@Model.AvailableUnits</div>
+            <span class="stat-change down">
+                <svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+                -5% this month
+            </span>
+        </div>
+    </div>
+
+    <!-- Total Orders -->
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Total Orders</h3>
+            <div class="stat-value" id="statTotalOrders">@Model.TotalOrders</div>
+            <span class="stat-change" style="color: var(--primary-color); font-size: 0.78rem;">
+                <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="20 6 9 17 4 12"/></svg>
+                Booking orders
+            </span>
+        </div>
+    </div>
+
+    <!-- Total Leads -->
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Total Leads</h3>
+            <div class="stat-value" id="statTotalLeads">@Model.TotalLeads</div>
+            <span class="stat-change" style="color: var(--info, #06b6d4); font-size: 0.78rem;">
+                <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                Active leads
+            </span>
+        </div>
+    </div>
+
+    <!-- Available Properties -->
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/><circle cx="12" cy="6" r="1" fill="currentColor"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Available Properties</h3>
+            <div class="stat-value" id="statAvailableProperties">@Model.AvailableProperties</div>
+            <span class="stat-change" style="color: var(--success); font-size: 0.78rem;">
+                <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+                Ready to sell
+            </span>
+        </div>
+    </div>
+
+    <!-- Hold Properties -->
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Hold Properties</h3>
+            <div class="stat-value" id="statHoldProperties">@Model.HoldProperties</div>
+            <span class="stat-change" style="color: var(--warning); font-size: 0.78rem;">
+                <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Temporarily on hold
+            </span>
+        </div>
+    </div>
+
+    <!-- Booked Count -->
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="stat-content">
+            <h3>Booked</h3>
+            <div class="stat-value" id="statBookedCount">@Model.BookedCount</div>
+            <span class="stat-change" style="color: var(--primary-color); font-size: 0.78rem;">
+                <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="20 6 9 17 4 12"/></svg>
+                Booking confirmed
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="charts-grid">
+    <!-- Sales Overview (Bar Chart) -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Sales Overview</h2>
+            <select class="filter-select" id="salesPeriod">
+                <option value="12">Last 12 Months</option>
+                <option value="6">Last 6 Months</option>
+                <option value="thisyear">This Year</option>
+            </select>
+        </div>
+        <div class="card-body">
+            <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Status (Pie Chart) -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Property Status</h2>
+            <button class="btn btn-ghost btn-sm">
+                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </button>
+        </div>
+        <div class="card-body">
+            <div class="chart-container">
+                <canvas id="propertyStatusChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="charts-grid" style="margin-top: 24px;">
+    <!-- Recent Activity -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Recent Activity</h2>
+            <a href="#" class="btn btn-ghost btn-sm">View All</a>
+        </div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>User</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var activity in Model.RecentActivities)
+                    {
+                        <tr>
+                            <td>
+                                <div style="font-weight: 500;">@activity.Description</div>
+                            </td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar bg-@(activity.Id % 6 + 1)">@activity.User[0]</div>
+                                    <span class="name">@activity.User</span>
+                                </div>
+                            </td>
+                            <td>
+                                @{
+                                    var badgeClass = activity.Type switch
+                                    {
+                                        "Sale" => "badge-success",
+                                        "Lead" => "badge-info",
+                                        "Property" => "badge-primary",
+                                        "Material" => "badge-warning",
+                                        _ => "badge-purple"
+                                    };
+                                }
+                                <span class="badge @badgeClass">@activity.Type</span>
+                            </td>
+                            <td>
+                                <span class="text-muted text-sm">@activity.Date.ToString("dd MMM yyyy, hh:mm tt")</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Todo List Widget -->
+    <div class="card" style="display: flex; flex-direction: column;">
+        <div class="card-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--primary-light); color: var(--primary-color); display: flex; align-items: center; justify-content: center;">
+                    <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <h2 style="margin: 0; font-size: 1.1rem;">Todo List</h2>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openTodoModal()" style="border-radius: 20px; padding: 4px 12px; font-size: 0.8rem;">
+                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Task
+            </button>
+        </div>
+        <div style="flex: 1; overflow-y: auto; max-height: 400px; padding: 0;">
+            <div style="display: flex; flex-direction: column;">
+                @if (Model.Todos == null || Model.Todos.Count == 0)
+                {
+                    <div style="text-align:center; padding:40px 20px;">
+                        <div style="width:64px;height:64px;background:var(--bg-body);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                            <svg viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--text-tertiary);fill:none;"><path d="M9 11l3 3 5-6"/><circle cx="12" cy="12" r="10"/></svg>
+                        </div>
+                        <h4 style="margin:0 0 4px;color:var(--text-primary);">All caught up!</h4>
+                        <p class="text-muted text-sm" style="margin:0;">No pending tasks right now.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var todo in Model.Todos.Take(6))
+                    {
+                        var isCompleted = todo.IsCompleted == true;
+                        <div class="todo-dash-item" data-todo-id="@todo.Id" style="display: flex; align-items: flex-start; padding: 16px 20px; border-bottom: 1px solid var(--border-color); transition: all 0.2s ease; @(isCompleted ? "opacity: 0.6;" : "")">
+                            
+                            <label style="margin-right: 16px; padding-top: 2px;">
+                                <input type="checkbox" @(isCompleted ? "checked" : "") onchange="toggleDashTodo(@todo.Id, this.checked)" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-color);" />
+                            </label>
+                            
+                            <div style="flex: 1; min-width: 0;">
+                                <div class="todo-dash-title" style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 4px; transition: all 0.2s; @(isCompleted ? "text-decoration: line-through; color: var(--text-tertiary);" : "")">
+                                    @todo.Title
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    @if (!string.IsNullOrEmpty(todo.PriorityName))
+                                    {
+                                        string pClass = "badge-primary";
+                                        if (todo.PriorityName.Equals("High", StringComparison.OrdinalIgnoreCase)) pClass = "badge-danger";
+                                        else if (todo.PriorityName.Equals("Medium", StringComparison.OrdinalIgnoreCase)) pClass = "badge-warning";
+                                        else if (todo.PriorityName.Equals("Low", StringComparison.OrdinalIgnoreCase)) pClass = "badge-success";
+                                        
+                                        <span class="badge @pClass" style="font-size:0.7rem; padding: 2px 8px; border-radius: 12px;">@todo.PriorityName</span>
+                                    }
+                                    
+                                    @if (todo.DueDate.HasValue)
+                                    {
+                                        var isOverdue = !isCompleted && todo.DueDate.Value.Date < DateTime.Now.Date;
+                                        <span style="font-size: 0.75rem; display: flex; align-items: center; gap: 4px;" class="@(isOverdue ? "text-danger font-weight-bold" : "text-muted")">
+                                            <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                            @todo.DueDate.Value.ToString("MMM dd")
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <div style="padding: 14px 24px; text-align: center; background: var(--bg-body); border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;">
+            <a href="@Url.Action("Index", "Todo")" style="font-size: 0.85rem; font-weight: 600; color: var(--primary-color); text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                View Full List
+                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Todo Modal for Dashboard -->
+<div class="modal-overlay" id="todoDashModal">
+    <div class="modal" style="max-width: 400px;">
+        <div class="modal-header">
+            <h2>Add Quick Task</h2>
+            <button class="modal-close" onclick="closeTodoModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="todoDashForm" onsubmit="return submitDashTodo(event)">
+            <input type="hidden" name="Id" value="0" />
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Task Title <span style="color:var(--danger);">*</span></label>
+                    <input type="text" class="form-control" name="Title" required placeholder="What needs to be done?" />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select class="form-control" name="PriorityId">
+                            <option value="">Select...</option>
+                            @if (Model.Priorities != null)
+                            {
+                                @foreach (var p in Model.Priorities)
+                                {
+                                    <option value="@p.Id">@p.TypeName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control" name="DueDate" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeTodoModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script>
+        // Chart.js Configuration
+        const getChartColors = () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            return {
+                gridColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+                textColor: isDark ? '#9CA3AF' : '#6B7280',
+                bgColor: isDark ? '#1A1D27' : '#FFFFFF'
+            };
+        };
+
+        // Sales Bar Chart (Dynamic with period filter)
+        function formatLakhs(value) {
+            if (value >= 10000000) return '₹' + (value / 10000000).toFixed(1) + ' Cr';
+            if (value >= 100000) return '₹' + (value / 100000).toFixed(0) + ' L';
+            if (value >= 1000) return '₹' + (value / 1000).toFixed(0) + ' K';
+            return '₹' + value;
+        }
+
+        function formatTooltipAmount(value) {
+            if (value >= 10000000) return '₹ ' + (value / 10000000).toFixed(2) + ' Cr';
+            if (value >= 100000) return '₹ ' + (value / 100000).toFixed(2) + ' L';
+            if (value >= 1000) return '₹ ' + (value / 1000).toFixed(2) + ' K';
+            return '₹ ' + value.toLocaleString('en-IN');
+        }
+
+        const salesLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SalesOverviewData.Select(x => x.Month).ToArray()));
+        const salesData   = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SalesOverviewData.Select(x => x.Amount).ToArray()));
+
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(salesCtx, {
+            type: 'bar',
+            data: {
+                labels: salesLabels,
+                datasets: [{
+                    label: 'Sales (₹)',
+                    data: salesData,
+                    backgroundColor: 'rgba(79, 125, 243, 0.7)',
+                    borderColor: '#4F7DF3',
+                    borderWidth: 1,
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.7,
+                    hoverBackgroundColor: 'rgba(79, 125, 243, 0.9)',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1F2937',
+                        titleFont: { family: 'Inter', size: 13 },
+                        bodyFont: { family: 'Inter', size: 12 },
+                        padding: 12,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: (ctx) => formatTooltipAmount(ctx.parsed.y)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: getChartColors().gridColor, drawBorder: false },
+                        ticks: {
+                            color: getChartColors().textColor,
+                            font: { family: 'Inter', size: 12 },
+                            callback: (value) => formatLakhs(value)
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: getChartColors().textColor,
+                            font: { family: 'Inter', size: 12 }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Sales Period Filter (AJAX)
+        document.getElementById('salesPeriod').addEventListener('change', function () {
+            const period = this.value;
+            fetch('@Url.Action("GetSalesData", "Home")?period=' + encodeURIComponent(period))
+                .then(res => res.json())
+                .then(data => {
+                    salesChart.data.labels = data.map(item => item.month);
+                    salesChart.data.datasets[0].data = data.map(item => item.amount);
+                    salesChart.update();
+                })
+                .catch(err => console.error('Error fetching sales data:', err));
+        });
+
+        // Property Status Pie Chart (Dynamic)
+        const statusColorMap = {
+            'Available': '#22C55E',
+            'Booked':    '#4F7DF3',
+            'Hold':      '#F59E0B',
+            'Cancelled': '#EF4444'
+        };
+        const defaultColors = ['#8B5CF6', '#06B6D4', '#EC4899', '#14B8A6'];
+        const pieLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PropertyStatusData.Select(x => x.StatusName).ToArray()));
+        const pieData   = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PropertyStatusData.Select(x => x.Count).ToArray()));
+        let colorIdx = 0;
+        const pieColors = pieLabels.map(name => statusColorMap[name] || defaultColors[colorIdx++ % defaultColors.length]);
+
+        const pieCtx = document.getElementById('propertyStatusChart').getContext('2d');
+        const propertyStatusChart = new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: pieLabels,
+                datasets: [{
+                    data: pieData,
+                    backgroundColor: pieColors,
+                    borderWidth: 3,
+                    borderColor: getChartColors().bgColor,
+                    hoverOffset: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: getChartColors().textColor,
+                            font: { family: 'Inter', size: 12 },
+                            padding: 16,
+                            usePointStyle: true,
+                            pointStyleWidth: 10,
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#1F2937',
+                        titleFont: { family: 'Inter', size: 13 },
+                        bodyFont: { family: 'Inter', size: 12 },
+                        padding: 12,
+                        cornerRadius: 8,
+                    }
+                }
+            }
+        });
+
+        // Update charts when theme changes
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                setTimeout(() => {
+                    const colors = getChartColors();
+                    salesChart.options.scales.y.grid.color = colors.gridColor;
+                    salesChart.options.scales.y.ticks.color = colors.textColor;
+                    salesChart.options.scales.x.ticks.color = colors.textColor;
+                    salesChart.update();
+
+                    propertyStatusChart.data.datasets[0].borderColor = colors.bgColor;
+                    propertyStatusChart.options.plugins.legend.labels.color = colors.textColor;
+                    propertyStatusChart.update();
+                }, 100);
+            });
+        }
+
+        // ─── Todo List Dashboard Logic ───
+        function openTodoModal() {
+            document.getElementById('todoDashForm').reset();
+            document.getElementById('todoDashModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTodoModal() {
+            document.getElementById('todoDashModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function submitDashTodo(e) {
+            e.preventDefault();
+            const form = document.getElementById('todoDashForm');
+            const formData = new FormData(form);
+
+            fetch('@Url.Action("SaveTodo", "Todo")', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status) {
+                    showToast(data.message, 'success');
+                    closeTodoModal();
+                    setTimeout(() => location.reload(), 800);
+                } else {
+                    showToast(data.message, 'error');
+                }
+            })
+            .catch(err => showToast('Error saving task', 'error'));
+        }
+
+        function toggleDashTodo(id, isCompleted) {
+            const formData = new FormData();
+            formData.append('id', id);
+            formData.append('isCompleted', isCompleted);
+
+            fetch('@Url.Action("ToggleStatus", "Todo")', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status) {
+                    showToast(data.message, 'success');
+                    // Visually update the row without reloading
+                    const row = document.querySelector(`.todo-dash-item[data-todo-id="${id}"]`);
+                    if (row) {
+                        row.style.opacity = isCompleted ? '0.6' : '1';
+                        const titleDiv = row.querySelector('.todo-dash-title');
+                        if (titleDiv) {
+                            titleDiv.style.textDecoration = isCompleted ? 'line-through' : 'none';
+                            titleDiv.style.color = isCompleted ? 'var(--text-tertiary)' : 'var(--text-primary)';
+                        }
+                    }
+                } else {
+                    showToast(data.message, 'error');
+                    // Revert checkbox state on error
+                    const cb = document.querySelector(`.todo-dash-item[data-todo-id="${id}"] input[type="checkbox"]`);
+                    if (cb) cb.checked = !isCompleted;
+                }
+            })
+            .catch(err => {
+                showToast('Error updating task', 'error');
+                const cb = document.querySelector(`.todo-dash-item[data-todo-id="${id}"] input[type="checkbox"]`);
+                if (cb) cb.checked = !isCompleted;
+            });
+        }
+
+        // ─── SignalR Real-Time Dashboard ───
+        const dashboardConnection = new signalR.HubConnectionBuilder()
+            .withUrl('/hubs/dashboard')
+            .withAutomaticReconnect()
+            .configureLogging(signalR.LogLevel.Warning)
+            .build();
+
+        dashboardConnection.on('ReceiveDashboardStats', function (stats) {
+            animateStatUpdate('statTotalProperties',     stats.totalProperties);
+            animateStatUpdate('statAvailableUnits',      stats.availableUnits);
+            animateStatUpdate('statTotalOrders',         stats.totalOrders);
+            animateStatUpdate('statTotalLeads',          stats.totalLeads);
+            animateStatUpdate('statAvailableProperties', stats.availableProperties);
+            animateStatUpdate('statHoldProperties',      stats.holdProperties);
+            animateStatUpdate('statBookedCount',         stats.bookedCount);
+        });
+
+        function animateStatUpdate(elementId, newValue) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const current = parseInt(el.textContent.replace(/,/g, ''), 10) || 0;
+            if (current === newValue) return;
+            el.style.transition = 'opacity 0.25s ease';
+            el.style.opacity = '0';
+            setTimeout(() => {
+                el.textContent = newValue.toLocaleString();
+                el.style.opacity = '1';
+            }, 250);
+        }
+
+        async function startDashboardHub() {
+            try {
+                await dashboardConnection.start();
+                console.log('[SignalR] Dashboard hub connected.');
+            } catch (err) {
+                console.warn('[SignalR] Connection failed, retrying in 5s…', err);
+                setTimeout(startDashboardHub, 5000);
+            }
+        }
+
+        startDashboardHub();
+
+        function showToast(message, type = 'success') {
+            let container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const iconPath = type === 'success' ? '<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>' : '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+            toast.innerHTML = `<svg class="toast-icon" viewBox="0 0 24 24" style="stroke:var(--${type === 'success' ? 'success' : 'danger'});fill:none;stroke-width:2;">${iconPath}</svg><span class="toast-message">${message}</span><span class="toast-close" onclick="this.parentElement.remove()"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.animation = 'slideOutRight 0.3s ease forwards'; setTimeout(() => toast.remove(), 300); }, 4000);
+        }
+    </script>
+}

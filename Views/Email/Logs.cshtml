@@ -1,0 +1,187 @@
+@model List<Real_Estate.Models.EmailLogModel>
+@{
+    ViewData["Title"] = "Email Delivery Logs";
+}
+
+<div class="email-container">
+    <!--  Page Header  -->
+    <div class="page-header">
+        <div>
+            <h1>Delivery Logs</h1>
+            <div class="breadcrumb">
+                <a href="@Url.Action("Index", "Home")">Dashboard</a>
+                <span>/</span>
+                <a href="@Url.Action("Index", "Email")">Email Hub</a>
+                <span>/</span>
+                <span style="color:var(--email-text)">Logs</span>
+            </div>
+        </div>
+        <div style="display:flex;gap:12px;">
+            <a href="/Email" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"><polyline points="15 18 9 12 15 6"/></svg>
+                Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!--  Logs List  -->
+    <div class="card">
+        <div class="card-header">
+            <h2>
+                <div class="stat-icon primary" style="width:32px;height:32px;border-radius:8px">
+                    <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                Delivery History
+                <span class="badge badge-secondary" style="margin-left:8px">Last 100 entries</span>
+            </h2>
+        </div>
+        <div class="card-body" style="padding:0">
+            @if (Model.Any())
+            {
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Recipient</th>
+                                <th>Subject</th>
+                                <th style="width:140px">Status</th>
+                                <th style="width:180px">Sent Date</th>
+                                <th style="width:120px;text-align:right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var log in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div style="display:flex;align-items:center;gap:12px">
+                                            <div style="width:32px;height:32px;border-radius:50%;background:var(--email-surface-alt);display:flex;align-items:center;justify-content:center;color:var(--email-primary);font-weight:700;font-size:0.75rem">
+                                                @(string.IsNullOrEmpty(log.ToEmail) ? "?" : log.ToEmail.Substring(0, 1).ToUpper())
+                                            </div>
+                                            <div>
+                                                <div style="font-weight:600;color:var(--email-dark);font-size:0.875rem">@log.ToEmail</div>
+                                                <div style="font-size:0.75rem;color:var(--email-text-muted)">Direct Delivery</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.875rem" title="@log.Subject">
+                                            @log.Subject
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (log.EmailStatusId == 2)
+                                        {
+                                            <div style="display:flex;align-items:center;gap:6px;color:#10b981;font-weight:600;font-size:0.813rem">
+                                                <div style="width:8px;height:8px;border-radius:50%;background:#10b981"></div>
+                                                Delivered
+                                            </div>
+                                        }
+                                        else if (log.EmailStatusId == 3)
+                                        {
+                                            <div style="display:flex;align-items:center;gap:6px;color:#ef4444;font-weight:600;font-size:0.813rem">
+                                                <div class="status-pulse" style="width:8px;height:8px;border-radius:50%;background:#ef4444"></div>
+                                                Failed
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div style="display:flex;align-items:center;gap:6px;color:var(--email-text-muted);font-weight:600;font-size:0.813rem">
+                                                <div style="width:8px;height:8px;border-radius:50%;background:var(--email-text-muted)"></div>
+                                                Pending
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div style="font-size:0.813rem;font-weight:500">@log.DOC.ToString("MMM dd, yyyy")</div>
+                                        <div style="font-size:0.75rem;color:var(--email-text-muted)">at @log.DOC.ToString("hh:mm tt")</div>
+                                    </td>
+                                    <td style="text-align:right">
+                                        @if (!string.IsNullOrEmpty(log.ErrorMessage))
+                                        {
+                                            <button class="btn btn-sm btn-outline" onclick="showError('@Html.Raw(log.ErrorMessage.Replace("'", "\\'"))')" 
+                                                    style="padding:6px 12px;font-size:0.75rem;border-radius:8px;display:inline-flex;align-items:center;gap:6px">
+                                                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                                Details
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span style="color:var(--email-text-muted);font-size:0.75rem;padding-right:12px">No issues</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div style="width:80px;height:80px;background:var(--email-surface-alt);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px">
+                        <svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:var(--email-text-muted);fill:none;stroke-width:1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>No Delivery Logs</h3>
+                    <p>Emails sent through the system will appear here with their delivery status and error details.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!--  Error Details Modal (Custom Overlay)  -->
+<div class="modal-overlay" id="errorModal">
+    <div class="modal" style="max-width: 650px;">
+        <div class="modal-header">
+            <div style="display:flex;align-items:center;gap:12px">
+                <div class="stat-icon danger" style="width:36px;height:36px;border-radius:10px">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                    <h2 style="margin:0">Delivery Error Details</h2>
+                    <div style="font-size:0.75rem;color:var(--email-text-muted)">Technical diagnostic information</div>
+                </div>
+            </div>
+            <button class="modal-close" onclick="closeErrorModal()">
+                <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div id="errorMessage" style="padding:24px;background:var(--email-surface-alt);border:1px solid var(--email-border);border-radius:16px;color:#ef4444;font-family:'JetBrains Mono', 'Fira Code', monospace;font-size:0.875rem;line-height:1.6;word-break:break-all;white-space:pre-wrap;"></div>
+            
+            <div style="margin-top:24px;padding:16px;background:var(--email-primary-light);border-radius:12px;display:flex;gap:12px;align-items:flex-start">
+                <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--email-primary);fill:none;stroke-width:2;flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div style="font-size:0.813rem;color:var(--email-text);line-height:1.4">
+                    <strong>Need help?</strong> If you see "Authentication Required", please ensure you are using an <strong>App Password</strong> if you have 2FA enabled on your email account.
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" style="width:100%" onclick="closeErrorModal()">Dismiss</button>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/email.css" />
+}
+
+@section Scripts {
+    <script>
+        function showError(msg) {
+            const container = document.getElementById('errorMessage');
+            container.textContent = msg;
+            document.getElementById('errorModal').classList.add('show');
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').classList.remove('show');
+        }
+
+        // Close on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeErrorModal();
+        });
+    </script>
+}

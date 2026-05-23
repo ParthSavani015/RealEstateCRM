@@ -1,0 +1,89 @@
+/* Notification Custom Styles */
+.header-icon-btn {
+    position: relative;
+}
+
+.notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4d4f;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 5px;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+    min-width: 16px;
+    text-align: center;
+    border: 2px solid var(--bg-header);
+    display: none;
+    z-index: 10;
+}
+
+.notification-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #ff4d4f;
+    opacity: 0;
+    pointer-events: none;
+    animation: pulse-radiation 1.5s infinite ease-out;
+    display: none;
+}
+
+@keyframes pulse-radiation {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.6);
+        opacity: 0;
+    }
+}
+
+.header-icon-btn.has-notifications svg {
+    color: #ffc107 !important;
+    animation: bell-shake 2s infinite;
+    filter: drop-shadow(0 0 4px rgba(255, 193, 7, 0.6));
+}
+
+@keyframes bell-shake {
+    0%, 100% { transform: rotate(0); }
+    5%, 15%, 25% { transform: rotate(10deg); }
+    10%, 20%, 30% { transform: rotate(-10deg); }
+    35% { transform: rotate(5deg); }
+    40% { transform: rotate(-5deg); }
+    45% { transform: rotate(0); }
+}
+
+/* Unread Notification Styles */
+.notification-item.unread {
+    background: rgba(79, 125, 243, 0.05) !important; /* Subtle blue tint */
+    border-left: 3px solid var(--primary) !important; /* Blue indicator on the left */
+}
+
+.notification-item.unread:hover {
+    background: rgba(79, 125, 243, 0.08) !important;
+}
+
+.notification-item.unread .notification-content p {
+    font-weight: 600 !important; /* Bold text for unread */
+}
+
+.notification-item.unread::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-left: auto;
+    align-self: center;
+    flex-shrink: 0;
+    margin-right: 10px;
+}

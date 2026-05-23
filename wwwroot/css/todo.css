@@ -1,0 +1,200 @@
+/* todo.css - Premium Todo List Styles */
+.todo-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.todo-sidebar {
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 80px;
+}
+
+.todo-list-wrapper {
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 16px;
+    padding: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.todo-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(var(--primary-color-rgb, 79, 70, 229), 0.03);
+}
+
+.todo-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.todo-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+}
+
+.todo-item:last-child {
+    border-bottom: none;
+}
+
+.todo-item:hover {
+    background: var(--bg-body, #f9fafb);
+    transform: translateX(6px);
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+    background: rgba(var(--success-rgb, 34, 197, 94), 0.02);
+}
+
+.todo-item.completed .todo-title {
+    text-decoration: line-through;
+    color: var(--text-tertiary, #9ca3af);
+}
+
+.todo-checkbox-wrapper {
+    margin-right: 16px;
+    padding-top: 2px;
+}
+
+.todo-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color, #4f46e5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.todo-checkbox svg {
+    width: 14px;
+    height: 14px;
+    stroke: #fff;
+    stroke-width: 3;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.todo-item.completed .todo-checkbox {
+    background: var(--primary-color, #4f46e5);
+    border-color: var(--primary-color, #4f46e5);
+}
+
+.todo-item.completed .todo-checkbox svg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.todo-content {
+    flex-grow: 1;
+}
+
+.todo-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    color: var(--text-primary, #111827);
+    transition: all 0.3s ease;
+}
+
+.todo-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary, #4b5563);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.todo-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.todo-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.todo-badge svg {
+    width: 12px;
+    height: 12px;
+}
+
+.todo-date {
+    background: var(--bg-body, #f3f4f6);
+    color: var(--text-secondary, #4b5563);
+}
+
+.todo-date.overdue {
+    background: var(--danger-light, #fee2e2);
+    color: var(--danger, #ef4444);
+}
+
+/* Dynamic priority colors based on inner text */
+.priority-High { background: var(--danger-light, #fee2e2); color: var(--danger, #ef4444); }
+.priority-Medium { background: var(--warning-light, #fef3c7); color: var(--warning, #f59e0b); }
+.priority-Low { background: var(--success-light, #dcfce7); color: var(--success, #22c55e); }
+.priority- { background: var(--primary-light, #e0e7ff); color: var(--primary-color, #4f46e5); }
+
+.todo-actions {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    display: flex;
+    gap: 8px;
+    margin-left: 16px;
+}
+
+.todo-item:hover .todo-actions {
+    opacity: 1;
+}
+
+.empty-todo {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-tertiary, #9ca3af);
+}
+
+.empty-todo svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    stroke: currentColor;
+    opacity: 0.5;
+}
+
+@media (max-width: 992px) {
+    .todo-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .todo-sidebar {
+        position: static;
+    }
+}
